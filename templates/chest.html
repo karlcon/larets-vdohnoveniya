@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ларец - Ларец вдохновения</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="chest-body">
+
+<div class="chest-screen">
+
+    <!-- РАЗМЫТЫЙ ФОН -->
+    <div class="chest-bg-blur"></div>
+
+    <!-- ЛАРЕЦ -->
+    <div class="chest-container" id="chest-container">
+
+        <img src="/static/images/open_larec.png" alt="Ларец" class="chest-image">
+
+        <!-- ЯЧЕЙКА ДЛЯ КАРТОЧКИ -->
+        <div class="chest-card-wrapper" id="chest-card-container">
+            <!-- JS вставит карточку сюда -->
+        </div>
+
+    </div>
+
+    <!-- ПОДСКАЗКА -->
+    <div class="chest-hint" id="chest-hint">✦ Нажмите, чтобы продолжить ✦</div>
+
+    <!-- КНОПКА ЗАКРЫТИЯ -->
+    <a href="/main" class="chest-close">
+        ✕ Закрыть
+    </a>
+
+</div>
+
+<script>
+// Анимация появления
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('chest-container').classList.add('open');
+    }, 100);
+});
+
+// ЛОГИКА КАРТОЧЕК
+document.addEventListener("DOMContentLoaded", () => {
+    const commanderTaken = localStorage.getItem('commander_card_taken');
+    const commanderDone = localStorage.getItem('commander_completed');
+    const evelinaTaken = localStorage.getItem('evelina_card_taken');
+    const evelinaDone = localStorage.getItem('evelina_completed');
+    
+    const cardContainer = document.getElementById('chest-card-container');
+    const hint = document.getElementById('chest-hint');
+
+    // - КАРТОЧКА КОМАНДИРА (показываем, если ещё не взята)
+    if (commanderTaken !== 'true') {
+        cardContainer.innerHTML = `
+            <div class="chest-new-card" id="card-commander">
+                <img src="/static/images/comander_karta.png" alt="Командир" class="chest-card-img">
+            </div>
+        `;
+        document.getElementById('card-commander').addEventListener('click', () => {
+            setTimeout(() => {
+                localStorage.setItem('commander_card_taken', 'true');
+                window.location.href = '/main';
+            }, 2000);
+        });
+    } 
+    // КАРТОЧКА ЭВЕЛИНЫ (только если Командир ПРОЙДЕН и Эвелина ещё не взята) 
+    else if (commanderDone === 'true' && evelinaTaken !== 'true') {
+        cardContainer.innerHTML = `
+            <div class="chest-new-card" id="card-evelina">
+                <img src="/static/images/girl_karta.png" alt="Эвелина" class="chest-card-img">
+            </div>
+        `;
+        document.getElementById('card-evelina').addEventListener('click', () => {
+            setTimeout(() => {
+                localStorage.setItem('evelina_card_taken', 'true');
+                window.location.href = '/main';
+            }, 2000);
+        });
+    } 
+    //ЕСЛИ ВСЁ СОБРАНО ИЛИ ИСТОРИИ НЕ ПРОЙДЕНЫ 
+    else {
+        // Прячем подсказку Нажмите, чтобы продолжить, так как брать нечего
+        if (hint) hint.style.display = 'none';
+        cardContainer.innerHTML = `<p class="chest-empty-text">Здесь пока пусто...</p>`;
+    }
+});
+</script>
+
+</body>
+</html>

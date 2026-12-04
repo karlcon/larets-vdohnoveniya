@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ларец вдохновения</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="intro-body">
+
+    <div class="intro-screen-full">
+
+        <!-- Размытый фон -->
+        <div class="intro-bg-blur"
+             style="background-image: url('{{ url_for('static', filename='images/intro.png') }}');">
+        </div>
+
+        <!-- Чёткая картинка по центру -->
+        <img src="{{ url_for('static', filename='images/intro.png') }}"
+             alt="Ларец вдохновения"
+             class="intro-bg">
+
+        <a href="#" id="start-game-btn" class="intro-btn-full" onclick="startGame()">✦ Открыть ларец ✦</a>
+
+    </div>
+
+    <script>
+        function startGame() {
+            // Проверяем, проходил ли игрок пролог и вводил ли имя
+            const nameSaved = localStorage.getItem('name_saved');
+            const prologueDone = localStorage.getItem('prologue_done'); 
+            
+            if (nameSaved === 'true' && prologueDone === 'true') {
+                // Если всё уже пройдено — сразу на рабочий стол
+                window.location.href = '/main';
+            } else {
+                // Если это первый запуск — на пролог
+                window.location.href = '/prologue';
+            }
+        }
+    </script>
+
+</body>
+</html>

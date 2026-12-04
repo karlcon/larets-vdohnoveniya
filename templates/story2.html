@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>История 2 - Во власти луны</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body class="story-body">
+
+<!-- ПЛАШКА ДОСТИЖЕНИЯ -->
+<div class="achievement-popup hidden" id="achievement">
+    <div class="achievement-content">
+        <!-- Декоративные уголки -->
+        <div class="deco-corner top-left">✦</div>
+        <div class="deco-corner top-right">✦</div>
+        <div class="deco-corner bottom-left">✦</div>
+        <div class="deco-corner bottom-right">✦</div>
+
+        <h3 class="achievement-title">История завершена</h3>
+        
+        <div class="achievement-divider"></div>
+
+        <p class="achievement-label">Получено перо</p>
+        <h2 class="achievement-name">Перо Лунное обещание</h2>
+        
+        <a href="/feathers?new=evelina" class="achievement-btn">Забрать перо</a>
+    </div>
+</div>
+
+<!-- ФОН -->
+<div class="story-bg" id="story-bg"></div>
+
+<!-- ПЕРСОНАЖИ -->
+<div class="story-characters">
+    <!-- Левый персонаж -->
+    <div class="story-char char-left hidden-char" id="char-left">
+        <img src="" alt="Левый персонаж" id="img-left">
+    </div>
+    
+    <!-- Правый персонаж -->
+    <div class="story-char char-right hidden-char" id="char-right">
+        <img src="" alt="Правый персонаж" id="img-right">
+    </div>
+</div>
+
+<!-- ТЕКСТ -->
+<div class="story-ui">
+    <div class="story-text-box">
+        <p id="story-text">Загрузка...</p>
+    </div>
+    <div class="story-choices hidden" id="story-choices"></div>
+</div>
+
+<!-- КНОПКИ ВЫХОДА -->
+<div class="exit-buttons">
+    <a href="/stories" class="story-close-btn">← В книгу</a>
+    <a href="/main" class="story-close-btn">✕ На рабочий стол</a>
+</div>
+
+<script>
+    const playerName = localStorage.getItem('player_name') || "Писатель";
+
+    const storyData = {
+        "start": {
+            text: "Поздний вечер. Писатель прогуливается по старой части города. Дождь уже закончился, улицы опустели, а холодный лунный свет отражается в мокрой мостовой. Проходя мимо небольшого сквера, он замечает девушку, сидящую на старой кованой скамейке. На ней длинное платье необычного фасона, а светлые волосы слегка колышутся на ветру. Кажется, она совершенно не замечает холода. Писатель решает подойти.",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            next: "dialog1"
+        },
+        "dialog1": {
+            speaker: "writer",
+            bg: "fon1.png",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            choices: [
+                { text: "Не слишком поздно для прогулок?", next: "dialog2" },
+                { text: "Вы кого-то ждёте?", next: "dialog3" }
+            ]
+        },
+        "dialog2": {
+            text: "Девушка слегка улыбается.",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "choice_1"
+        },
+        "choice_1": {
+            text: "Возможно. Но ночь это единственное время, когда город по-настоящему принадлежит самому себе.",
+            speaker: "right", 
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png", 
+            next: "dialog4"
+        },
+        "dialog3": {
+            text: "Девушка переводит взгляд на пустую улицу.",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "choice_2"
+        },
+        "choice_2": {
+            text: "Нет. Просто иногда приятно побыть в тишине, вдали от всего.",
+            speaker: "right", 
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png", 
+            next: "dialog4"
+        },
+        "dialog4": {
+            text: "Девушка замечает книгу в руках писателя.",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog5"
+        },
+        "dialog5": {
+            text: "Вы писатель? Как интересно. Давно я не встречала людей, которые всё ещё верят в истории. Я Эвелина. А вас как зовут?",
+            speaker: "right",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog6"
+        },
+        "dialog6": {
+            text: `Меня зовут ${playerName}`,
+            speaker: "writer",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog7"
+        },
+        "dialog7": {
+            text: "Между ними завязывается непринуждённая беседа. Эвелина рассказывает, что любит старые книги, музыку и ночные прогулки. Однако, когда писатель спрашивает её о доме и семье, она уклоняется от ответа. В какой-то момент девушка замечает часы на башне.",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog8"
+        },
+        "dialog8": {
+            text: "Уже так поздно… Время сегодня летит незаметно.",
+            speaker: "right",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog9"
+        },
+        "dialog9": {
+            text: "Она поднимается со скамейки, но прежде чем уйти, неожиданно задаёт вопрос",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog10"
+        },
+        "dialog10": {
+            text: "Скажите, вы когда-нибудь сожалели о том, что встретили определённого человека?",
+            speaker: "right",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog11"
+        },
+        "dialog11": {
+            speaker: "writer",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            choices: [
+                { text: "Нет. Даже случайные встречи могут изменить многое.", next: "choice_3" },
+                { text: "Иногда. Особенно если эта встреча приносит больше боли, чем радости", next: "choice_4" }
+            ]
+        },
+        "choice_3": {
+            text: "Какое светлое убеждение. Надеюсь, жизнь не заставит вас от него отказаться.",
+            speaker: "right",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog12"
+        },
+        "choice_4": {
+            text: "Понимаю вас… Некоторые встречи действительно оставляют след на всю жизнь.",
+            speaker: "right",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog12"
+        },
+        "dialog12": {
+            text: "После короткой паузы Эвелина смотрит куда-то за спину писателя. Её выражение лица меняется. На противоположной стороне сквера стоит высокий мужчина в длинном тёмном пальто. Девушка узнаёт его и едва заметно хмурится.",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog13"
+        },
+        "dialog13": {
+            text: "Простите, мне пора. Надеюсь, мы ещё встретимся.",
+            speaker: "right",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog14"
+        },
+        "dialog14": {
+            text: "Не дожидаясь ответа, она быстро уходит по одной из боковых улиц. Писатель провожает девушку взглядом. Через несколько мгновений незнакомец приближается к нему.",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            next: "dialog15"
+        },
+        "dialog15": {
+            text: "Простите, вы не видели здесь молодую девушку? Светлые волосы, длинное платье…",
+            speaker: "right",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog16"
+        },
+        "dialog16": {
+            text: "Писатель понимает, что речь об Эвелине.",
+            speaker: "writer",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            choices: [
+                { text: "Она только что ушла в ту сторону.", next: "dialog17" },
+                { text: "А почему вы её ищете?", next: "dialog18" }
+            ]
+        },
+        "dialog17": {
+            text: "Мужчина коротко кивает.",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "choice_5"
+        },
+         "choice_5": {
+            text: "Благодарю. Боюсь, она опять решила уйти, даже не поговорив со мной.",
+            speaker: "right",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog20"
+        },
+        "dialog18": {
+            text: "Мужчина ненадолго замолкает.",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "choice_6"
+        },
+        "choice_6": {
+            text: "Потому что я хотел бы с ней поговорить. Но, похоже, она всё ещё не готова меня выслушать.",
+            speaker: "right",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog20"
+        },
+        "dialog20": {
+            text: "Независимо от ответа мужчина собирается уйти, но затем оборачивается.",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog21"
+        },
+        "dialog21": {
+            text: "Если вы снова встретите её, передайте, что Адриан ждёт её дома. Она знает, где меня найти.",
+            speaker: "right",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog22"
+        },
+        "dialog22": {
+            text: "Он уходит по той же улице, по которой скрылась Эвелина. Писатель ещё некоторое время смотрит им вслед. Странная встреча оставила после себя больше вопросов, чем ответов. Кто эта девушка? Почему она избегает Адриана? Какие отношения их связывают? И что произошло между ними?",
+            speaker: "narrator",
+            bg: "fon2.2.webp",
+            left: "gg_left.png",
+            next: "dialog23"
+        },
+        "dialog23": {
+            text: "Прошло несколько дней после встречи с Эвелиной. Вечером писатель решает заглянуть в небольшую книжную лавку в старой части города. Внутри почти никого нет. Пахнет старой бумагой и древесиной, а за окном медленно сгущаются сумерки. Пока писатель рассматривает книги, он замечает мужчину у дальнего стеллажа. Тот держит в руках старинное издание и внимательно изучает его страницы. В какой-то момент мужчина обращается к продавцу",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            next: "dialog24"
+        },
+        "dialog24": {
+            text: "Простите, у вас случайно нет других изданий этого автора? Желательно более ранних.",
+            speaker: "right",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog25"
+        },
+        "dialog25": {
+            text: "Продавец отрицательно качает головой. Мужчина с лёгким вздохом возвращает книгу на место. Заметив взгляд писателя, он вежливо кивает ему. В этот момент писатель понимает, что перед ним тот кто искал Эвилину, Адриан.",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog26"
+        },
+        "dialog26": {
+            text: "Полагаю, вы тоже любите старые книги?",
+            speaker: "right",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog27"
+        },
+        "dialog27": {
+            speaker: "writer",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            choices: [
+                { text: "В них часто можно найти то, чего нет в новых.", next: "dialog28" },
+                { text: "Скорее, мне нравится ощущение, будто каждая из них хранит свою историю.", next: "dialog28" }
+            ]
+        },
+        "dialog28": {
+            text: "Мужчина заинтересованно смотрит на писателя.",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog29"
+        },
+        "dialog29": {
+            text: "Любопытное замечание. Должен признать, я никогда не смотрел на книги с такой стороны. Позвольте представиться: Адриан.",
+            speaker: "right",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog30"
+        },
+        "dialog30": {
+            text: "Он не узнает писателя. В ходе разговора писатель замечает, что мужчина говорит необычно учтиво, словно привык к совсем другой эпохе. Его одежда тоже выглядит несколько старомодной, хотя и безупречно подобранной. Адриан замечает книгу в руках писателя.",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog31"
+        },
+        "dialog31": {
+            text: "Вы часто бываете в этих местах? Кажется, я прежде вас здесь не встречал.",
+            speaker: "right",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog32"
+        },
+        "dialog32": {
+            speaker: "writer",
+            bg: "fon1.png",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            choices: [
+                { text: "Я недавно начал исследовать старую часть города».", next: "dialog33" },
+                { text: "Не так часто, как хотелось бы. Здесь удивительно спокойно", next: "dialog33" }
+            ]
+        },
+        "dialog33": {
+            text: "Адриан слегка улыбается.",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog34"
+        },
+        "dialog34": {
+            text: "Тогда, возможно, вам стоит чаще сюда заглядывать. В этом районе ещё сохранились места, которые почти не изменились за последние десятилетия.",
+            speaker: "right",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog35"
+        },
+        "dialog35": {
+            text: "Писатель собирается уходить, но перед этим вспоминает о девушке, что встретил в сквере и не сдерживает своего любопытства.",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog36"
+        },
+        "dialog36": {
+            text: "Простите, вы случайно не знакомы с девушкой по имени Эвелина?",
+            speaker: "writer",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog37"
+        },
+        "dialog37": {
+            text: "Выражение лица Адриана едва заметно меняется.",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog38"
+        },
+        "dialog38": {
+            text: "Эвелина… Да, мы знакомы… Вы встречались с ней?",
+            speaker: "right",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog39"
+        },
+         "dialog39": {
+            speaker: "writer",
+            bg: "fon1.png",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            choices: [
+                { text: "Мы немного поговорили несколько дней назад.", next: "dialog40" },
+                { text: "Да. Она показалась мне довольно загадочной.", next: "dialog40" }
+            ]
+        },
+        "dialog40": {
+            text: "Адриан тихо усмехается.",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog41"
+        },
+         "dialog41": {
+            text: "Что ж, это на неё похоже. Она всегда умела оставлять после себя больше вопросов, чем ответов.",
+            speaker: "right",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog42"
+        },
+        "dialog42": {
+            text: "Мужчина смотрит на часы и собирается уходить.",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog43"
+        },
+        "dialog43": {
+            text: "Был рад этой беседе. Надеюсь, наша встреча не окажется последней.",
+            speaker: "right",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog44"
+        },
+         "dialog44": {
+            text: "Писатель ещё некоторое время смотрит ему вслед.",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            next: "dialog45"
+        },
+        "dialog45": {
+            text: "Прошло несколько дней после встречи с Адрианом в книжной лавке. Вечером писатель решил прогуляться по старой части города. Вскоре он оказался возле заброшенного театра, который давно привлекал его внимание. Когда-то здесь, судя по потускневшей вывеске, проходили музыкальные вечера и небольшие представления. Дверь оказалась приоткрыта. Из любопытства писатель заглянул внутрь. В полумраке зала стояла девушка. Свет луны падал на её светлые волосы, а взгляд был устремлён на пустую сцену.",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            next: "dialog46"
+        },
+        "dialog46": {
+            text: "Эвелина?",
+            speaker: "writer",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog47"
+        },
+        "dialog47": {
+            text: "Девушка обернулась.",
+            speaker: "narrator",
+            bg: "fon2.3.webp",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog48"
+        },
+        "dialog48": {
+            text: "Снова вы. Похоже, у нас вошло в привычку встречаться в самых неожиданных местах.",
+            speaker: "right",
+            bg: "fon2.4.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog49"
+        },
+        "dialog49": {
+            text: "Вы часто сюда приходите?",
+            speaker: "writer",
+            bg: "fon2.4.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog50"
+        },
+        "dialog50": {
+            text: "Раньше - да. Здесь когда-то звучала музыка, а люди собирались, чтобы хотя бы на один вечер забыть о своих заботах.",
+            speaker: "right",
+            bg: "fon2.4.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog51"
+        },
+        "dialog51": {
+            text: "Она провела рукой по спинке старого кресла.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog52"
+        },
+        "dialog52": {
+            text: "Мы с Адрианом любили это место...",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog53"
+        },
+        "dialog53": {
+            speaker: "writer",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            choices: [
+                { text: "Вы, должно быть, часто бывали здесь вместе.", next: "choice_7" },
+                { text: "Похоже, это место многое для вас значит.", next: "choice_8" }
+            ]
+        },
+        "choice_7": {
+            text: "Почти каждую неделю. Он всегда выбирал места подальше от сцены, а я любила сидеть ближе к музыкантам.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog54"
+        },
+        "choice_8": {
+            text: "Да. Здесь я ещё могла представить, что впереди у нас обычная жизнь. Что однажды мы просто состаримся вместе.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog54"
+        },
+        "dialog54": {
+            text: "Эвелина замолчала, а затем посмотрела на сцену.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog55"
+        },
+        "dialog55": {
+            text: "Забавно, правда? Я помню каждую мелочь тех вечеров, хотя с тех пор прошло столько лет.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog56"
+        },
+        "dialog56": {
+            text: "Вы говорили, что давно знакомы с Адрианом. Что между вами произошло?",
+            speaker: "writer",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog57"
+        },
+        "dialog57": {
+            text: "Девушка некоторое время не отвечала.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog58"
+        },
+        "dialog58": {
+            text: "Знаете, возможно вы сочтете меня глупой или сумасшедшей, но мне очень хочется поделиться этим хоть с кем-то. Она грустно улыбается.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog59"
+        },
+        "dialog59": {
+            text: "Эвелина медленно прошла к сцене.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog60"
+        },
+        "dialog60": {
+            text: "Когда мы познакомились, Адриан уже был бессмертным. Тогда я не знала об этом. Он казался просто необычным человеком: немного замкнутым, слишком спокойным и почему-то никогда не говорившим о своём прошлом.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog61"
+        },
+        "dialog61": {
+            text: "Она улыбнулась, вспоминая.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog62"
+        },
+        "dialog62": {
+            text: "Я полюбила его не за вечную жизнь и не за загадочность. Мне нравилось, как он слушал музыку, как читал книги и как иногда забывал о своём серьёзном виде, когда смеялся.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog63"
+        },
+        "dialog63": {
+            text: "Её улыбка постепенно исчезла.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog64"
+        },
+         "dialog64": {
+            text: "Но однажды я заболела. Болезнь оказалась неизлечимой. Врачи говорили, что мне осталось совсем немного времени.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog65"
+        },
+        "dialog65": {
+            text: "Её глаза стали грустными, когда она вспоминала о прошлом.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog66"
+        },
+         "dialog66": {
+            text: "Он… не смог принять это. Адриан искал, долго, я была уже на грани и в тот момент, он нашел способ. Способ сделать меня такой же как он. Бессмертной.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog67"
+        },
+        "dialog67": {
+            text: "Эвилина чуть сжала губы, словно её было неприятно это произносить.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog68"
+        },
+         "dialog68": {
+            text: "Он сделал это, не спросив меня. Когда я очнулась, моя прежняя жизнь уже закончилась.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog69"
+        },
+         "dialog69": {
+            text: "Эвелина опустила глаза.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog70"
+        },
+        "dialog70": {
+            text: "Сначала я даже не понимала, что со мной происходит. Потом пришла жажда. Я боялась собственного отражения, боялась причинить кому-нибудь вред. А Адриан повторял, что со временем я привыкну.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog71"
+        },
+        "dialog71": {
+            speaker: "writer",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            choices: [
+                { text: "Он, наверное, действительно думал, что поступает правильно.", next: "choice_9" },
+                { text: "Он лишил вас возможности самой решить свою судьбу.", next: "choice_10" }
+            ]
+        },
+        "choice_9": {
+            text: "Я знаю. Но он думал о том, как не потерять меня, а не о том, чего хочу я.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog72"
+        },
+        "choice_10": {
+            text: "Именно. Я любила его, но это не означало, что он мог распоряжаться моей жизнью.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog72"
+        },
+        "dialog72": {
+            text: "Я не жалею о том, что любила его,- И не могу сказать, что все эти годы были несчастливыми. Но иногда мне кажется, что Адриан любит ту меня, которую он однажды решил сохранить. А не ту, которой я стала после его решения.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog73"
+        },
+         "dialog73": {
+            text: "В этот момент за спиной раздались шаги.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog74"
+        },
+        "dialog74": {
+            text: "Я никогда не хотел, чтобы ты чувствовала себя так",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png", 
+            next: "dialog75"
+        },
+        "dialog75": {
+            text: "Произнёс знакомый голос. У входа стоял Адриан. Эвелина не обернулась сразу.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog76"
+        },
+        "dialog76": {
+            text: "Ты всегда появляешься именно тогда, когда я говорю о тебе.",
+            speaker: "writer",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog77"
+        },
+        "dialog77": {
+            text: "Возможно, потому что я слишком часто думаю о тебе.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog78"
+        },
+        "dialog78": {
+            text: "Адриан подошёл ближе, но остановился на расстоянии.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog79"
+        },
+        "dialog79": {
+            text: "Я не знал, что ты здесь.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog80"
+        },
+        "dialog80": {
+            text: "И всё же нашёл меня.",
+            speaker: "writer",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog81"
+        },
+        "dialog81": {
+            text: "Я хотел вернуть тебе это.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog82"
+        },
+        "dialog82": {
+            text: "Он протянул ей небольшой свёрток. Внутри оказалась старая музыкальная шкатулка — та самая, которую Эвелина рассматривала в витрине. Девушка осторожно открыла крышку. Из шкатулки полилась знакомая мелодия.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog83"
+        },
+        "dialog83": {
+            text: "Я думал, ты захочешь её сохранить...",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog84"
+        },
+        "dialog84": {
+            text: "тихо сказал Адриан.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog85"
+        },
+        "dialog85": {
+            text: "Я помню эту мелодию. И помню, каким ты был тогда.",
+            speaker: "writer",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog86"
+        },
+        "dialog86": {
+            text: "Я тоже помню.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog87"
+        },
+         "dialog87": {
+            text: "Но ты всё ещё не понимаешь. Я не хочу возвращаться в прошлое. Я хочу, чтобы ты наконец услышал меня.",
+            speaker: "writer",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog88"
+        },
+        "dialog88": {
+            text: "Адриан опустил голову.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog89"
+        },
+        "dialog89": {
+            text: "Я боялся потерять тебя. Когда ты заболела, мне казалось, что если я ничего не сделаю, то потеряю единственного человека, рядом с которым снова почувствовал себя живым.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog90"
+        },
+        "dialog90": {
+            text: "Он сделал паузу.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog91"
+        },
+        "dialog91": {
+            text: "Я называл это любовью. Но теперь понимаю, что позволил своему страху решить за тебя. Я не могу исправить то, что сделал. И не стану просить тебя забыть об этом.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg2_left.png",
+            right: "m_gg2_right.png",
+            next: "dialog92"
+        },
+        "dialog92": {
+            speaker: "writer",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            choices: [
+                { text: "Иногда признать свою ошибку - уже первый шаг к тому, чтобы всё изменить.", next: "choice_11" },
+                { text: "Любовь не должна лишать человека права выбирать.", next: "choice_12" }
+            ]
+        },
+        "choice_11": {
+            text: "Да. Но теперь ему придётся доказать, что он действительно понял это.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog93"
+        },
+        "choice_12": {
+            text: "Я хотела услышать именно это. Не обещание, что всё станет как прежде, а признание того, что моя жизнь принадлежит мне.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog93"
+        },
+        "dialog93": {
+            text: "Адриан посмотрел на Эвелину.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "gg_left.png",
+            right: "gg2_right.png",
+            next: "dialog94"
+        },
+        "dialog94": {
+            text: "Я больше не стану решать за тебя. Если ты захочешь уйти, я не буду тебя удерживать. Если захочешь остаться, я постараюсь научиться быть рядом иначе.",
+            speaker: "writer",
+            bg: "fon2.5.jpg",
+            left: "m_gg2_left.png",
+            right: "gg2_right.png", 
+            next: "dialog95"
+        },
+        "dialog95": {
+            text: "Эвелина долго смотрела на него. Затем закрыла музыкальную шкатулку и осторожно взяла его за руку.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            left: "m_gg2_left.png",
+            right: "gg2_right.png",
+            next: "dialog96"
+        },
+        "dialog96": {
+            text: "Я всё ещё злюсь на тебя, Адриан. И не думаю, что смогу забыть случившееся. Но я не хочу, чтобы наша история состояла только из этой ошибки.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "m_gg2_left.png",
+            right: "gg2_right.png", 
+            next: "dialog97"
+        },
+        "dialog97": {
+            text: "Чего же ты хочешь?",
+            speaker: "writer",
+            bg: "fon2.5.jpg",
+            left: "m_gg2_left.png",
+            right: "gg2_right.png", 
+            next: "dialog98"
+        },
+        "dialog98": {
+            text: "Чтобы мы начали заново. Не так, будто ничего не произошло. А так, чтобы впредь каждый из нас мог сам выбирать, каким будет наше завтра.",
+            speaker: "right",
+            bg: "fon2.5.jpg",
+            left: "m_gg2_left.png",
+            right: "gg2_right.png", 
+            next: "dialog99"
+        },
+        "dialog99": {
+            text: "Адриан сжал её руку, но ничего не ответил. Впервые за долгое время ему не нужно было искать слова, чтобы оправдать своё решение. Писатель тихо направился к выходу, оставив их наедине. Уже на улице он заметил, что дождь закончился. Над крышами старого города сияла луна, освещая пустынные улицы. Теперь он знал, что вечность не всегда оказывается даром. Иногда даже самое сильное чувство может причинить боль, если в нём не остаётся места для свободы другого человека. А любовь, возможно, начинается не с обещания никогда не расставаться, а с готовности позволить другому быть собой.",
+            speaker: "narrator",
+            bg: "fon2.1.webp",
+            left: "m_gg2_left.png",
+            right: "gg2_right.png",
+            next: "end"
+        },
+        // Конец
+        "end": {
+            text: "Конец истории.",
+            speaker: "narrator",
+            bg: "fon2.5.jpg",
+            // Персонажи исчезли
+            choices: [
+                { text: "Вернуться в книгу", next: "/stories" }
+            ]
+        }
+    };
+
+    // ЛОГИКА
+    let currentSceneId = localStorage.getItem('story_progress_story2') || "start";
+    
+    const textElement = document.getElementById("story-text");
+    const choicesContainer = document.getElementById("story-choices");
+    const charLeft = document.getElementById("char-left");
+    const charRight = document.getElementById("char-right");
+    const imgLeft = document.getElementById("img-left");
+    const imgRight = document.getElementById("img-right");
+    const bgElement = document.getElementById("story-bg");
+
+    function showScene(sceneId) {
+        if (sceneId === "/stories") { window.location.href = "/stories"; return; }
+        const scene = storyData[sceneId];
+        if (!scene) return;
+
+        // Сохраняем прогресс
+        localStorage.setItem('story_progress_story2', sceneId);
+
+        if (sceneId === "end") {
+            localStorage.setItem('evelina_completed', 'true'); // Отметка, что история пройдена
+            localStorage.setItem('story_progress_story2', 'start'); // Сброс прогресса в начало
+
+            // Показываем финальный текст
+            textElement.textContent = scene.text;
+            
+            // Убираем кнопки "Далее"
+            choicesContainer.innerHTML = "";
+            choicesContainer.classList.add("hidden");
+            
+            // Убираем свечение с персонажей (оба в тень)
+            charLeft.classList.remove("active", "inactive");
+            charRight.classList.remove("active", "inactive");
+            charLeft.classList.add("inactive");
+            charRight.classList.add("inactive");
+            
+            // Меняем фон
+            if (scene.bg) {
+                bgElement.style.backgroundImage = `url('/static/images/${scene.bg}')`;
+            }
+
+            // Через 2 секунды показываем плашку с достижением
+            setTimeout(() => {
+                document.getElementById("achievement").classList.remove("hidden");
+            }, 2000);
+            
+            return; 
+        }
+
+        //Текст
+        textElement.textContent = scene.text;
+
+        // Фон
+        if (scene.bg) {
+            bgElement.style.backgroundImage = `url('/static/images/${scene.bg}')`;
+        }
+
+        //ЛЕВЫЙ ПЕРСОНАЖ
+        if (scene.left) {
+            imgLeft.src = `/static/images/${scene.left}`;
+            charLeft.classList.remove("hidden-char"); // Показываем
+        } else {
+            charLeft.classList.add("hidden-char");    // Скрываем
+        }
+
+        //ПРАВЫЙ ПЕРСОНАЖ
+        if (scene.right) {
+            imgRight.src = `/static/images/${scene.right}`;
+            charRight.classList.remove("hidden-char"); // Показываем
+        } else {
+            charRight.classList.add("hidden-char");    // Скрываем
+        }
+
+        //Подсветка (кто говорит)
+        charLeft.classList.remove("active", "inactive");
+        charRight.classList.remove("active", "inactive");
+
+        if (scene.speaker === "writer") {
+            charLeft.classList.add("active");
+            charRight.classList.add("inactive");
+        } else if (scene.speaker === "right") {
+            charRight.classList.add("active");
+            charLeft.classList.add("inactive");
+        } else {
+            // narrator — оба в тени
+            charLeft.classList.add("inactive");
+            charRight.classList.add("inactive");
+        }
+
+        // Кнопки
+        choicesContainer.innerHTML = "";
+        choicesContainer.classList.remove("hidden");
+
+        if (scene.choices) {
+            scene.choices.forEach(choice => {
+                const btn = document.createElement("button");
+                btn.className = "story-choice-btn";
+                btn.textContent = choice.text;
+                btn.onclick = () => { currentSceneId = choice.next; showScene(currentSceneId); };
+                choicesContainer.appendChild(btn);
+            });
+        } else if (scene.next) {
+            const btn = document.createElement("button");
+            btn.className = "story-choice-btn";
+            btn.textContent = "Далее →";
+            btn.onclick = () => { currentSceneId = scene.next; showScene(currentSceneId); };
+            choicesContainer.appendChild(btn);
+        }
+    }
+
+    window.addEventListener('load', () => { showScene(currentSceneId); });
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Знакомство - Ларец вдохновения</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="name-body">
+
+{% set book_closed_url = url_for('static', filename='images/book_closed.png') %}
+{% set book_open_url = url_for('static', filename='images/book_open.png') %}
+
+<div class="name-screen" id="name-screen">
+
+    <!-- РАЗМЫТЫЙ ФОН (из закрытой книги) -->
+    <div class="name-bg-blur" style="background-image: url('{{ book_closed_url }}');"></div>
+    <!-- ЗАКРЫТАЯ КНИГА -->
+    <div class="book-stage" id="book-stage">
+        <img src="{{ book_closed_url }}"
+             alt="Книга"
+             class="book-image"
+             id="book-image">
+
+        <p class="book-hint">✦ Кликните на книгу, чтобы открыть ✦</p>
+    </div>
+
+    <!-- ЭТАП 2: ОТКРЫТАЯ КНИГА (картинка + контент поверх) -->
+    <div class="book-spread hidden" id="book-spread">
+
+        <img src="{{ book_open_url }}"
+             alt="Открытая книга"
+             class="book-spread-image">
+
+        <!-- Контент на левой странице -->
+        <div class="book-content book-content-left">
+            <img src="{{ url_for('static', filename='images/gg.png') }}"
+                 alt="Главный герой"
+                class="hero-image">
+        </div>
+
+        <!-- Контент на ПРАВОЙ странице -->
+        <div class="book-content book-content-right">
+            <h2 class="name-title">Как тебя зовут, писатель?</h2>
+
+            <p class="name-subtitle">
+                Это имя будет сопровождать тебя<br>
+                в историях, которые ты создашь...
+            </p>
+
+            <form id="name-form" class="name-form">
+                <input type="text"
+                       id="player-name"
+                       class="name-input"
+                       placeholder="Введите имя..."
+                       maxlength="20"
+                       autocomplete="off">
+                <button type="submit"
+                        id="submit-btn"
+                        class="btn name-btn"
+                        disabled>
+                    Продолжить
+                </button>
+            </form>
+
+            <p class="name-hint" id="name-hint"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const stage = document.getElementById('book-stage');
+const spread = document.getElementById('book-spread');
+const input = document.getElementById('player-name');
+const btn = document.getElementById('submit-btn');
+const hint = document.getElementById('name-hint');
+const form = document.getElementById('name-form');
+
+let bookOpened = false;
+
+// Клик по книге — открываем
+stage.addEventListener('click', () => {
+    if (bookOpened) return;
+    bookOpened = true;
+
+    stage.classList.add('opening');
+
+    setTimeout(() => {
+        stage.style.display = 'none';
+        spread.classList.remove('hidden');
+        spread.classList.add('visible');
+        setTimeout(() => input.focus(), 400);
+    }, 900);
+});
+
+// Активируем кнопку
+input.addEventListener('input', () => {
+    const value = input.value.trim();
+    btn.disabled = value.length < 1;
+    hint.textContent = '';
+});
+
+// Отправка
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = input.value.trim();
+
+    if (name.length < 1) {
+        hint.textContent = 'Имя не может быть пустым';
+        return;
+    }
+
+    const res = await fetch('/name/save', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name: name })
+    });
+
+    const data = await res.json();
+
+    if (data.status === 'ok') {
+
+        localStorage.setItem('player_name', name);
+        localStorage.setItem('name_saved', 'true');
+        localStorage.setItem('prologue_done', 'true');
+
+
+        document.body.classList.add('fade-out');
+        setTimeout(() => {
+            window.location.href = '/main';
+        }, 700);
+    } else {
+        hint.textContent = data.message || 'Ошибка. Попробуй ещё раз';
+    }
+});
+</script>
+
+</body>
+</html>

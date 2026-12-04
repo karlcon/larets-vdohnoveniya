@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ларец перьев - Ларец вдохновения</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="feathers-body">
+
+<div class="feathers-screen">
+
+    <!-- РАЗМЫТЫЙ ФОН -->
+    <div class="feathers-bg-blur"></div>
+
+    <!-- ЛАРЕЦ -->
+    <div class="feathers-container" id="feathers-container">
+        <img src="/static/images/feather_box.png" alt="Ларец перьев" class="feathers-image">
+
+        <!-- ЯЧЕЙКИ ДЛЯ ПЕРЬЕВ (координаты в CSS) -->
+        <div class="feather-slot" id="slot-commander"></div>
+        <div class="feather-slot" id="slot-evelina"></div>
+        <div class="feather-slot" id="slot-writer"></div>
+
+        <!-- НОВОЕ ПЕРО, КОТОРОЕ ПАРИТ В ЦЕНТРЕ -->
+        <img src="" alt="Новое перо" class="feather-new hidden" id="new-feather">
+    </div>
+
+    <!-- КНОПКА ЗАКРЫТИЯ (заблокирована по умолчанию) -->
+    <a href="/main" class="feathers-close" id="close-btn" style="pointer-events: none; opacity: 0.5;">
+        ✕ Закрыть
+    </a>
+
+</div>
+
+<!-- ФИНАЛЬНАЯ ПЛАШКА ИГРЫ -->
+<div class="achievement-popup hidden" id="game-finished-screen" style="z-index: 9999;">
+    <div class="achievement-content">
+        <div class="deco-corner top-left">✦</div>
+        <div class="deco-corner top-right">✦</div>
+        <div class="deco-corner bottom-left">✦</div>
+        <div class="deco-corner bottom-right">✦</div>
+
+        <h3 class="achievement-title">Финал</h3>
+        
+        <div class="achievement-divider"></div>
+
+        <p class="achievement-label">Все истории собраны</p>
+        <h2 class="achievement-name" style="font-family: 'Cormorant Garamond', serif; font-size: 1.5em; margin-bottom: 20px;">
+            Ларец вдохновения полон
+        </h2>
+        
+        <p class="final-story-text" style="text-align: center; margin-bottom: 30px;">
+            Спасибо, что прошли этот путь. Ларец вдохновения полон, а все истории обрели свой конец.<br><br>
+            Вы можете вернуться на рабочий стол, чтобы ещё раз взглянуть на собранные перья и вспомнить этот путь.
+        </p>
+        
+        <a href="/main" class="achievement-btn">Вернуться на рабочий стол</a>
+    </div>
+</div>
+
+<script>
+window.addEventListener('load', () => {
+    // Анимация открытия ларца
+    setTimeout(() => {
+        document.getElementById('feathers-container').classList.add('open');
+    }, 100);
+
+    // Проверяем, пришли ли мы за новым пером и какой у него тип
+    const params = new URLSearchParams(window.location.search);
+    const newFeather = params.get('new'); // commander / evelina / writer
+    const endingType = params.get('type'); // good / bad (только для писателя)
+
+    //  Данные о перьях 
+    const feathers = {
+        commander: { 
+            flag: 'feather_commander', 
+            img: '/static/images/feather_commander.png' 
+        },
+        evelina: { 
+            flag: 'feather_evelina', 
+            img: '/static/images/feather_evelina.png' 
+        },
+        writer: { 
+            flag: endingType === 'good' ? 'feather_writer_good' : 'feather_writer_bad',
+            img: endingType === 'good' ? '/static/images/good_pero.webp' : '/static/images/bad_pero.webp'
+        }
+    };
+
+    // Отрисовываем уже полученные перья в ячейках
+    for (const key in feathers) {
+        if (key === newFeather) continue; // Пропускаем то, за которым пришли
+
+        if (key === 'writer') {
+            if (localStorage.getItem('feather_writer_good') === 'true') {
+                document.getElementById('slot-writer').innerHTML = `<img src="/static/images/good_pero.webp" class="feather-in-slot">`;
+            } else if (localStorage.getItem('feather_writer_bad') === 'true') {
+                document.getElementById('slot-writer').innerHTML = `<img src="/static/images/bad_pero.webp" class="feather-in-slot">`;
+            }
+        } 
+        else if (localStorage.getItem(feathers[key].flag) === 'true') {
+            const slot = document.getElementById('slot-' + key);
+            if (slot) {
+                slot.innerHTML = `<img src="${feathers[key].img}" class="feather-in-slot">`;
+            }
+        }
+    }
+
+    // Если пришли за новым пером показываем его парящим
+    if (newFeather && feathers[newFeather]) {
+        const newImg = document.getElementById('new-feather');
+        newImg.src = feathers[newFeather].img;
+        newImg.classList.remove('hidden');
+
+        const hint = document.createElement('div');
+        hint.className = 'feather-hint';
+        hint.textContent = 'Кликните на перо, чтобы положить его в коробку';
+        document.querySelector('.feathers-container').appendChild(hint);
+
+        const overlay = document.createElement('div');
+        overlay.className = 'feather-overlay';
+        document.body.appendChild(overlay);
+
+        // Клик по перу
+        newImg.addEventListener('click', () => {
+            const slot = document.getElementById('slot-' + newFeather);
+            if (!slot) return;
+
+            hint.remove();
+            overlay.classList.add('active');
+
+            setTimeout(() => {
+                // Сохраняем флаг (для писателя сохранится либо good, либо bad)
+                localStorage.setItem(feathers[newFeather].flag, 'true');
+                
+                newImg.remove();
+                slot.innerHTML = `<img src="${feathers[newFeather].img}" class="feather-in-slot">`;
+                
+                overlay.classList.remove('active');
+                setTimeout(() => overlay.remove(), 400);
+
+                // ВКЛЮЧАЕМ КНОПКУ ЗАКРЫТИЯ
+                const closeBtn = document.getElementById('close-btn');
+                closeBtn.style.pointerEvents = 'auto';
+                closeBtn.style.opacity = '1';
+
+                // ПРОВЕРКА: ВСЕ ЛИ ПЕРЬЯ СОБРАНЫ?
+                const allFeathersCollected = 
+                    localStorage.getItem('feather_commander') === 'true' &&
+                    localStorage.getItem('feather_evelina') === 'true' &&
+                    (localStorage.getItem('feather_writer_good') === 'true' || 
+                     localStorage.getItem('feather_writer_bad') === 'true');
+
+                if (allFeathersCollected) {
+                    setTimeout(() => {
+                        document.getElementById('game-finished-screen').classList.remove('hidden');
+                    }, 1000);
+                }
+            }, 400);
+        });
+    } else {
+        // Если зашли в ларец без нового пера (просто посмотреть) кнопка сразу активна
+        const closeBtn = document.getElementById('close-btn');
+        closeBtn.style.pointerEvents = 'auto';
+        closeBtn.style.opacity = '1';
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ларец вдохновения - Кабинет</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="desk-body">
+
+<div class="desk-screen">
+
+    <!-- РАЗМЫТЫЙ ФОН -->
+    <div class="desk-bg-blur"></div>
+
+    <!-- ОСНОВНАЯ КАРТИНКА С КНОПКАМИ -->
+    <div class="desk-container">
+
+        <img src="/static/images/main_table.png"
+             alt="Рабочий стол"
+             class="desk-image">
+
+        <!-- НЕВИДИМЫЕ КНОПКИ -->
+
+        <!-- Книга - Истории -->
+        <a href="/stories" class="hotspot hotspot-book" title="Книга историй" onclick="localStorage.setItem('book_opened', 'true')"></a>
+
+        <!-- Перья -->
+        <a href="/feathers"
+           class="hotspot hotspot-feather"
+           title="Перья"></a>
+
+        <!-- Ларец - Карточки -->
+        <a href="/chest" class="hotspot hotspot-chest" title="Ларец"></a>
+
+    </div>
+
+</div>
+
+<!-- СЕКРЕТНАЯ КНОПКА СБРОСА -->
+<a href="#" onclick="resetGame()" class="reset-btn" title="Сбросить весь прогресс игры">
+    ↺
+</a>
+
+<!-- ПЛАШКА ОТКРЫТИЯ ФИНАЛЬНОЙ ИСТОРИИ -->
+<div class="achievement-popup hidden" id="final-unlock-popup">
+    <div class="achievement-content">
+        <div class="deco-corner top-left">✦</div>
+        <div class="deco-corner top-right">✦</div>
+        <div class="deco-corner bottom-left">✦</div>
+        <div class="deco-corner bottom-right">✦</div>
+
+        <h3 class="achievement-title">Все истории собраны</h3>
+        
+        <div class="achievement-divider"></div>
+
+        <p class="achievement-label">Доступна финальная история</p>
+        <h2 class="achievement-name">Право выбирать</h2>
+        
+        <a href="/story3" class="achievement-btn" onclick="localStorage.setItem('story3_unlocked', 'true')">Начать историю</a>
+    </div>
+</div>
+
+<script>
+function resetGame() {
+    if (confirm('Вы уверены, что хотите начать игру с самого начала? Весь прогресс будет удален.')) {
+        localStorage.clear(); 
+        window.location.href = '/'; // Перекидываем на заставку
+    }
+}
+
+// ЛОГИКА ПУЛЬСАЦИИ НА РАБОЧЕМ СТОЛЕ
+document.addEventListener("DOMContentLoaded", () => {
+    const bookHotspot = document.querySelector('.hotspot-book');
+    const chestHotspot = document.querySelector('.hotspot-chest');
+
+    // Флаги
+    const commanderTaken = localStorage.getItem('commander_card_taken');
+    const commanderDone = localStorage.getItem('commander_completed');
+    const evelinaTaken = localStorage.getItem('evelina_card_taken');
+    const evelinaDone = localStorage.getItem('evelina_completed');
+
+    //ПРОВЕРКА ФИНАЛЬНОЙ ИСТОРИИ
+    const allStoriesDone = localStorage.getItem('commander_completed') === 'true' && 
+                           localStorage.getItem('evelina_completed') === 'true' &&
+                           localStorage.getItem('story3_completed') !== 'true'; 
+                           
+    const story3Unlocked = localStorage.getItem('story3_unlocked');
+
+    if (allStoriesDone && !story3Unlocked) {
+        setTimeout(() => {
+            document.getElementById('final-unlock-popup').classList.remove('hidden');
+        }, 1000);
+    }
+
+    // ЛАРЕЦ
+    if (!commanderTaken || (commanderDone === 'true' && !evelinaTaken)) {
+        if (chestHotspot) chestHotspot.classList.add('pulse-hint');
+    }
+
+    //  КНИГА 
+    if (commanderTaken && !commanderDone) {
+        if (bookHotspot) bookHotspot.classList.add('pulse-hint');
+    } 
+    else if (evelinaTaken && !evelinaDone) {
+        if (bookHotspot) bookHotspot.classList.add('pulse-hint');
+    }
+
+    // ПРОВЕРКА ОКОНЧАНИЯ ИГРЫ (ВСЕ ПЕРЬЯ СОБРАНЫ)
+    const gameFinished = 
+        localStorage.getItem('feather_commander') === 'true' &&
+        localStorage.getItem('feather_evelina') === 'true' &&
+        (localStorage.getItem('feather_writer_good') === 'true' || 
+         localStorage.getItem('feather_writer_bad') === 'true');
+    if (gameFinished) {
+        // Убираем пульсацию со всех элементов
+        if (bookHotspot) bookHotspot.classList.remove('pulse-hint');
+        if (chestHotspot) chestHotspot.classList.remove('pulse-hint');
+        
+        const featherHotspot = document.querySelector('.hotspot-feather');
+        if (featherHotspot) featherHotspot.classList.remove('pulse-hint');
+
+    }
+});
+</script>
+</body>
+</html>

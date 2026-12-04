@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Книга историй - Ларец вдохновения</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="stories-body">
+
+<div class="stories-screen">
+
+    <div class="stories-bg-blur"></div>
+
+    <div class="stories-book" id="stories-book">
+
+        <!-- КНОПКИ ВНИЗУ -->
+        <div class="stories-nav">
+            <div class="stories-nav-center">
+                <button class="stories-nav-btn" id="prev-btn" disabled>
+                    ◄ Предыдущая
+                </button>
+                <span class="stories-nav-sep">|</span>
+                <span class="stories-page-indicator" id="page-indicator">1 / 5</span>
+                <span class="stories-nav-sep">|</span>
+                <button class="stories-nav-btn" id="next-btn">
+                    Следующая ►
+                </button>
+            </div>
+            <a href="/main" class="stories-nav-btn stories-nav-close">
+                ✕ Закрыть
+            </a>
+        </div>
+
+        <!-- РАЗВОРОТЫ -->
+        <!-- СОДЕРЖАНИЕ -->
+        <div class="stories-spread" data-page="0">
+            <div class="stories-page stories-page-left">
+                <h1 class="stories-title">Ларец<br>вдохновения</h1>
+                <p class="stories-quote">
+                    Каждая история оставляет<br>
+                    след на странице этой книги.
+                </p>
+            </div>
+
+            <div class="stories-page stories-page-right">
+                <h2 class="stories-contents-title">Содержание</h2>
+
+                <div class="stories-contents">
+                    <!-- КОМАНДИР -->
+                    <div class="story-item story-item-empty" data-goto="1" id="story-commander">
+                        <span class="story-numeral">I.</span>
+                        <div class="story-info">
+                            <span class="story-name" id="commander-name">———</span>
+                            <span class="story-title" id="commander-title">Страница пока пуста</span>
+                        </div>
+                    </div>
+
+                    <!-- ЭВЕЛИНА -->
+                    <div class="story-item story-item-empty" data-goto="2" id="story-evelina">
+                        <span class="story-numeral">II.</span>
+                        <div class="story-info">
+                            <span class="story-name" id="evelina-name">———</span>
+                            <span class="story-title" id="evelina-title">Страница пока пуста</span>
+                        </div>
+                    </div>
+
+                    <!-- ПИСАТЕЛЬ (скрыт по умолчанию) -->
+                    <div class="story-item hidden" data-goto="3" id="story-writer">
+                        <span class="story-numeral">III.</span>
+                        <div class="story-info">
+                            <span class="story-name" id="writer-name">Писатель</span>
+                            <span class="story-title" id="writer-title">Право выбирать</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- РАЗВОРОТ 2: КОМАНДИР -->
+        <div class="stories-spread hidden" data-page="1">
+            <div class="stories-page stories-page-left">
+                <img src="/static/images/gg_1.png" alt="Командир" class="story-character-image">
+            </div>
+
+            <div class="stories-page stories-page-right">
+                <h2 class="story-page-title">Командир</h2>
+                <p class="story-page-subtitle">Последний приказ</p>
+
+                <p class="story-page-description">
+                    Когда-то он вёл за собой целую армию. Теперь единственное, что осталось ему от прошлого, имена тех, кого он не смог спасти.
+                </p>
+
+                <div id="commander-start-container">
+                    <a href="/story/commander" class="story-start-btn" id="commander-start-btn" onclick="localStorage.setItem('commander_started', 'true')">
+                        Начать историю →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- РАЗВОРОТ 3: ЭВЕЛИНА -->
+        <div class="stories-spread hidden" data-page="2">
+            <div class="stories-page stories-page-left">
+                <img src="/static/images/gg2_left.png" alt="Девушка" class="story-character-image">
+            </div>
+
+            <div class="stories-page stories-page-right">
+                <h2 class="story-page-title">Эвелина</h2>
+                <p class="story-page-subtitle">Во власти луны</p>
+
+                <p class="story-page-description">
+                    Девушка, которая ищет свободу в мире, где всё решено за неё. Её история - о любви, вечности и праве выбирать.
+                </p>
+
+                <div id="evelina-start-container">
+                    <a href="/story2" class="story-start-btn" id="evelina-start-btn" onclick="localStorage.setItem('evelina_started', 'true')">
+                        Начать историю →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- РАЗВОРОТ 4: ПИСАТЕЛЬ -->
+        <div class="stories-spread hidden" data-page="3">
+            <div class="stories-page stories-page-left">
+                <img src="/static/images/gg_left.png" alt="Писатель" class="story-character-image">
+            </div>
+
+            <div class="stories-page stories-page-right">
+                <h2 class="story-page-title">Писатель</h2>
+                <p class="story-page-subtitle">Право выбирать</p>
+
+                <p class="story-page-description">
+                    Он собирал истории других, но так и не рассказал свою. Теперь ему предстоит решить, готов ли он услышать собственный голос.
+                </p>
+
+                <div id="writer-start-container">
+                    <a href="/story3" class="story-start-btn" id="writer-start-btn" onclick="localStorage.setItem('writer_started', 'true')">
+                        Начать историю →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- РАЗВОРОТ 5: ПУСТАЯ СТРАНИЦА -->
+        <div class="stories-spread hidden" data-page="4">
+            <div class="stories-page stories-page-left">
+                <p class="empty-page-text">Страница пока пуста</p>
+            </div>
+            <div class="stories-page stories-page-right">
+                <p class="empty-page-text">Страница пока пуста</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+// ЛИСТАНИЕ СТРАНИЦ
+const spreads = document.querySelectorAll('.stories-spread');
+const totalPages = spreads.length;
+let currentPage = 0;
+
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const indicator = document.getElementById('page-indicator');
+
+function showPage(index) {
+    if (index < 0 || index >= totalPages) return;
+
+    spreads.forEach((s, i) => {
+        if (i === index) {
+            s.classList.remove('hidden');
+            s.classList.add('active');
+        } else {
+            s.classList.add('hidden');
+            s.classList.remove('active');
+        }
+    });
+
+    currentPage = index;
+    indicator.textContent = (currentPage + 1) + ' / ' + totalPages;
+    prevBtn.disabled = (currentPage === 0);
+    nextBtn.disabled = (currentPage === totalPages - 1);
+}
+
+prevBtn.addEventListener('click', () => showPage(currentPage - 1));
+nextBtn.addEventListener('click', () => showPage(currentPage + 1));
+
+document.querySelectorAll('[data-goto]').forEach(item => {
+    item.addEventListener('click', () => {
+        // Проверяем, не закрыта ли история (нельзя листать, если пусто)
+        if (item.classList.contains('story-item-empty') || item.classList.contains('hidden')) return;
+        
+        const target = parseInt(item.dataset.goto);
+        if (!isNaN(target)) showPage(target);
+    });
+});
+
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('stories-book').classList.add('open');
+    }, 100);
+});
+
+showPage(0);
+
+// ПОДСКАЗКИ И СТАТУС ИСТОРИЙ
+document.addEventListener("DOMContentLoaded", () => {
+    // Читаем флаги (карточки взяты из ларца)
+    const commanderOpened = localStorage.getItem('commander_card_taken');
+    const evelinaOpened   = localStorage.getItem('evelina_card_taken');
+
+    const commanderCompleted = localStorage.getItem('commander_completed');
+    const evelinaCompleted = localStorage.getItem('evelina_completed');
+    const story3Completed = localStorage.getItem('story3_completed');
+
+    const commanderItem = document.getElementById('story-commander');
+    const evelinaItem = document.getElementById('story-evelina');
+    const writerItem = document.getElementById('story-writer');
+
+    // РАСКРЫТИЕ КОМАНДИРА
+    if (commanderOpened === 'true') {
+        commanderItem.classList.remove('story-item-empty');
+        document.getElementById('commander-name').textContent = 'Командир';
+        document.getElementById('commander-title').textContent = 'Последний приказ';
+        if (commanderCompleted !== 'true') commanderItem.classList.add('pulse-hint');
+    } else {
+        commanderItem.classList.add('story-item-empty');
+    }
+
+    // РАСКРЫТИЕ ЭВЕЛИНЫ
+    if (evelinaOpened === 'true') {
+        evelinaItem.classList.remove('story-item-empty');
+        document.getElementById('evelina-name').textContent = 'Эвелина';
+        document.getElementById('evelina-title').textContent = 'Во власти луны';
+        if (evelinaCompleted !== 'true') evelinaItem.classList.add('pulse-hint');
+    } else {
+        evelinaItem.classList.add('story-item-empty');
+    }
+
+    // РАСКРЫТИЕ ПИСАТЕЛЯ (только если все истории пройдены)
+    const allStoriesDone = (commanderCompleted === 'true') && (evelinaCompleted === 'true');
+    
+    if (allStoriesDone) {
+        writerItem.classList.remove('hidden'); // Показываем строку
+        writerItem.classList.remove('story-item-empty'); // Делаем яркой
+        
+        if (story3Completed !== 'true') {
+            writerItem.classList.add('pulse-hint'); // Мигает, если не пройдена
+        }
+    } else {
+        writerItem.classList.add('hidden'); // Скрывает, пока не пройдены другие
+    }
+
+    //КНОПКА КОМАНДИРА
+    const commanderStarted = localStorage.getItem('commander_started');
+    const commanderBtn = document.getElementById('commander-start-btn');
+    if (commanderBtn) {
+        if (commanderCompleted === 'true') {
+            commanderBtn.textContent = '✓ История пройдена';
+            commanderBtn.classList.add('completed-btn');
+            commanderBtn.removeAttribute('href');
+        } else if (commanderOpened && !commanderStarted) {
+            commanderBtn.classList.add('pulse-hint');
+        }
+    }
+
+    // КНОПКА ЭВЕЛИНЫ 
+    const evelinaStarted = localStorage.getItem('evelina_started');
+    const evelinaBtn = document.getElementById('evelina-start-btn');
+    if (evelinaBtn) {
+        if (evelinaCompleted === 'true') {
+            evelinaBtn.textContent = '✓ История пройдена';
+            evelinaBtn.classList.add('completed-btn');
+            evelinaBtn.removeAttribute('href');
+        } else if (evelinaOpened && !evelinaStarted) {
+            evelinaBtn.classList.add('pulse-hint');
+        }
+    }
+
+    // КНОПКА ПИСАТЕЛЯ 
+    const writerStarted = localStorage.getItem('writer_started');
+    const writerBtn = document.getElementById('writer-start-btn');
+    if (writerBtn) {
+        if (story3Completed === 'true') {
+            writerBtn.textContent = '✓ История пройдена';
+            writerBtn.classList.add('completed-btn');
+            writerBtn.removeAttribute('href');
+        } else if (allStoriesDone && !writerStarted) {
+            writerBtn.classList.add('pulse-hint');
+        }
+    }
+
+
+// БЛОКИРОВКА РАЗВОРОТОВ ПО ПРОГРЕССУ
+
+// Разворот 1: Командир открыт, если история открыта
+    const spreadCommander = document.querySelector('.stories-spread[data-page="1"]');
+    if (spreadCommander) {
+        spreadCommander.classList.toggle('locked', commanderOpened !== 'true');
+    }
+
+    // Разворот 2: Эвелина  открыт, если история открыта
+    const spreadEvelina = document.querySelector('.stories-spread[data-page="2"]');
+    if (spreadEvelina) {
+        spreadEvelina.classList.toggle('locked', evelinaOpened !== 'true');
+    }
+
+    // Разворот 3: Писатель открыт, только если пройдены обе истории
+    const spreadWriter = document.querySelector('.stories-spread[data-page="3"]');
+    if (spreadWriter) {
+        spreadWriter.classList.toggle('locked', !allStoriesDone);
+    }
+});
+</script>
+
+</body>
+</html>

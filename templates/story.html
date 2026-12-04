@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>История 1 - Последний приказ</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+
+<!-- ПЛАШКА ДОСТИЖЕНИЯ -->
+<div class="achievement-popup hidden" id="achievement">
+    <div class="achievement-content">
+        <!-- Декоративные уголки -->
+        <div class="deco-corner top-left">✦</div>
+        <div class="deco-corner top-right">✦</div>
+        <div class="deco-corner bottom-left">✦</div>
+        <div class="deco-corner bottom-right">✦</div>
+
+        <h3 class="achievement-title">История завершена</h3>
+        
+        <div class="achievement-divider"></div>
+
+        <p class="achievement-label">Получено перо</p>
+        <h2 class="achievement-name">Перо Командира</h2>
+        
+        <a href="/feathers?new=commander" class="achievement-btn">Забрать перо</a>
+    </div>
+</div>
+
+<body class="story-body">
+
+<!-- ФОН -->
+<div class="story-bg" id="story-bg"></div>
+
+<!-- ПЕРСОНАЖИ -->
+<div class="story-characters">
+    <div class="story-char char-left" id="char-writer">
+        <img src="/static/images/gg_left.png" alt="Писатель">
+    </div>
+    <div class="story-char char-right" id="char-commander">
+        <img src="/static/images/gg_1_right.png" alt="Командир">
+    </div>
+</div>
+
+<!-- ТЕКСТ -->
+<div class="story-ui">
+    <div class="story-text-box">
+        <p id="story-text">Загрузка...</p>
+    </div>
+    <div class="story-choices hidden" id="story-choices"></div>
+</div>
+
+<div class="exit-buttons">
+    <a href="/stories" class="story-close-btn">← В книгу</a>
+    <a href="/main" class="story-close-btn">✕ На рабочий стол</a>
+</div>
+</div>
+
+<script>
+    const storyData = {
+        "start": {
+            text: "Вечер. Небольшой старинный город. По мощёным улицам стелется туман, а редкие фонари освещают мокрую после дождя мостовую.",
+            speaker: "narrator",
+            bg: "fon1.png",
+            next: "dialog1"
+        },
+        "dialog1": {
+            text: "Писатель неспешно идёт по улице, пытаясь найти дорогу к гостинице. Завернув за угол, он замечает старый каменный памятник. Перед ним стоит высокий мужчина в тёмном плаще. Мужчина неподвижно смотрит на высеченные на камне имена.",
+            speaker: "narrator",
+            bg: "fon1.png",
+            next: "dialog2"
+        },
+        "dialog2": {
+            text: "Простите, я не помешаю?",
+            speaker: "writer",
+            bg: "fon1.png",
+            next: "dialog3"
+        },
+        "dialog3": {
+            text: "Уже помешали. Но раз уж вы здесь, говорите.",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog4"
+        },
+        "dialog4": {
+            text: "Я немного заблудился. Не подскажете, как пройти к центральной площади?",
+            speaker: "writer",
+            bg: "fon1.png",
+            next: "dialog5"
+        },
+        "dialog5": {
+            text: "По этой улице прямо. Затем налево, у старой башни.",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog6"
+        },
+        "dialog6": {
+            text: "Благодарю.",
+            speaker: "writer",
+            bg: "fon1.png",
+            next: "dialog7"
+        },
+        "dialog7": {
+            text: "Писатель замечает, что незнакомец снова посмотрел на памятник.",
+            speaker: "narrator",
+            bg: "fon1.png",
+            next: "dialog8"
+        },
+        "dialog8": {
+            speaker: "writer",
+            bg: "fon1.png",
+            choices: [
+        { text: "Вы выглядите так, словно кого-то потеряли.", next: "choice_A" },
+        { text: "Тогда, пожалуй, я не буду вас отвлекать.", next: "choice_B" }
+    ]
+        },
+        "choice_A": {
+            text: "Все мы кого-то теряли, просто с некоторыми ещё есть возможность встретиться, а другие остались только в воспоминаниях.",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog10"
+        },
+        "choice_B": {
+            text: "Благодарю",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog9"
+        },
+        "dialog9": {
+            text: "После ответа мужчина снова поворачивается к памятнику. Писатель понимает, что разговор окончен.",
+            speaker: "narrator",
+            bg: "fon1.png",
+            next: "chapter2"
+        },
+        "dialog10": {
+            text: "Писатель замечает, что на памятнике высечены десятки имён. Некоторые из них почти стёрлись от времени.",
+            speaker: "narrator",
+            bg: "fon3.png",
+            next: "dialog11"
+        },
+        "dialog11": {
+            text: "Это памятник погибшим?",
+            speaker: "writer",
+            bg: "fon3.png",
+            next: "dialog12"
+        },
+        "dialog12": {
+            text: "Да. Людям, которые не вернулись с последнего сражения.",
+            speaker: "commander",
+            bg: "fon3.png",
+            next: "dialog13"
+        },
+        "dialog13": {
+            text: "Вы знали их?",
+            speaker: "writer",
+            bg: "fon3.png",
+            next: "dialog14"
+        },
+        "dialog14": {
+            text: "Каждого.",
+            speaker: "commander",
+            bg: "fon3.png",
+            next: "dialog15"
+        },
+        "dialog15": {
+            text: "Мужчина проводит рукой по одному из имён.",
+            speaker: "narrator",
+            bg: "fon3.png",
+            next: "dialog16"
+        },
+        "dialog16": {
+            text: "Вы были их другом?",
+            speaker: "writer",
+            bg: "fon3.png",
+            next: "dialog17"
+        },
+        "dialog17": {
+            text: "Я был их командиром.",
+            speaker: "commander",
+            bg: "fon3.png",
+            next: "dialog18"
+        },
+         "dialog18": {
+            text: "Значит, они служили под вашим началом?",
+            speaker: "writer",
+            bg: "fon3.png",
+            next: "dialog19"
+        },
+        "dialog19": {
+            text: "Да, я должен был привести их домой.",
+            speaker: "commander",
+            bg: "fon3.png",
+            next: "dialog20"
+        },
+        "dialog20": {
+            speaker: "writer",
+            bg: "fon3.png",
+            choices: [
+        { text: "Вы до сих пор чувствуете ответственность за них?", next: "choice_C" },
+        { text: "Они, наверное, уважали вас", next: "choice_D" }
+    ]
+        },
+        "choice_C": {
+            text: "Ответственность не исчезает вместе с теми, за кого ты отвечал.",
+            speaker: "commander",
+            bg: "fon3.png",
+            next: "dialog21"
+        },
+        "choice_D": {
+            text: "Надеюсь. Я старался быть командиром, которого они заслуживали.",
+            speaker: "commander",
+            bg: "fon3.png",
+            next: "dialog21"
+        },
+        "dialog21": {
+            text: "Мужчина ненадолго замолкает. Его взгляд останавливается на одном из имён.",
+            speaker: "narrator",
+            bg: "fon3.png",
+            next: "dialog22"
+        },
+        "dialog22": {
+            text: "Дождь постепенно усиливается. Писатель замечает на груди незнакомца старый военный медальон.",
+            speaker: "narrator",
+            bg: "fon1.png",
+            next: "dialog23"
+        },
+        "dialog23": {
+            text: "Вы давно покинули армию?",
+            speaker: "writer",
+            bg: "fon1.png",
+            next: "dialog24"
+        },
+        "dialog24": {
+            text: "Достаточно давно.",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog25"
+        },
+        "dialog25": {
+            text: "И с тех пор путешествуете?",
+            speaker: "writer",
+            bg: "fon1.png",
+            next: "dialog26"
+        },
+        "dialog26": {
+            text: "Можно сказать и так.",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog27"
+        },
+        "dialog27": {
+            text: "У вас нет желания вернуться домой?",
+            speaker: "writer",
+            bg: "fon1.png",
+            next: "dialog28"
+        },
+        "dialog28": {
+            text: "Мужчина медленно поднимает взгляд.",
+            speaker: "narrator",
+            bg: "fon1.png",
+            next: "dialog29"
+        },
+        "dialog29": {
+            text: "Домой?",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog30"
+        },
+        "dialog30": {
+            text: "Он произносит это слово с непривычной горечью.",
+            speaker: "narrator",
+            bg: "fon1.png",
+            next: "dialog31"
+        },
+        "dialog31": {
+            text: "Того места больше нет.",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog32"
+        },
+        "dialog32": {
+            speaker: "writer",
+            bg: "fon1.png",
+            choices: [
+        { text: "Мне жаль. Вы потеряли не только товарищей, но и родину.", next: "choice_E" },
+        { text: "Но ведь всегда можно начать новую жизнь", next: "choice_F" }
+    ]
+        },
+        "choice_E": {
+            text: "Вы наблюдательны. Да, я потерял всё, что когда-то называл домом. Мне больше не к кому возвращаться.",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog33"
+        },
+        "choice_F": {
+            text: "Возможно. Только не все умеют оставлять прошлое позади.",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog33"
+        },
+        "dialog33": {
+            text: "Командир поправляет плащ и собирается уходить.",
+            speaker: "narrator",
+            bg: "fon1.png",
+            next: "dialog34"
+        },
+        "dialog34": {
+            text: "Подождите! Я даже не знаю вашего имени.",
+            speaker: "writer",
+            bg: "fon1.png",
+            next: "dialog35"
+        },
+        "dialog35": {
+            text: "Имя давно ничего не изменит.",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog36"
+        },
+        "dialog36": {
+            text: "Но я хотел бы знать, как к вам обращаться.",
+            speaker: "writer",
+            bg: "fon1.png",
+            next: "dialog37"
+        },
+        "dialog37": {
+            text: "Мужчина ненадолго останавливается.",
+            speaker: "narrator",
+            bg: "fon1.png",
+            next: "dialog38"
+        },
+        "dialog38": {
+            text: "Называйте меня командиром.",
+            speaker: "commander",
+            bg: "fon1.png",
+            next: "dialog39"
+        },
+        "dialog39": {
+            text: "Он уходит в туман, оставляя писателя возле старого памятника.Писатель ещё некоторое время смотрит ему вслед.",
+            speaker: "narrator",
+            bg: "fon1.png",
+            next: "dialog40"
+        },
+        "dialog40": {
+            text: "«Столько имён на одном камне… И ни одного человека, который мог бы рассказать, какими они были при жизни».",
+            speaker: "writer",
+            bg: "fon1.png",
+            next: "chapter1_end"
+        },
+         // КОНЕЦ ГЛАВЫ 1
+        "chapter1_end": {
+            text: "Конец первой главы.",
+            speaker: "narrator",
+            bg: "fon1.png",
+            choices: [
+                { text: "Продолжить →", next: "chapter2" }
+            ]
+        },
+
+        // ГЛАВА 2
+        "chapter2": {
+            text: "Вечер. На улицах старого города моросит дождь. Писатель заходит в небольшую таверну, чтобы согреться и немного отдохнуть.",
+            speaker: "narrator",
+            bg: "fon4.png",
+            next: "dialog_2_1"
+        },
+        "dialog_2_1": {
+            text: "Внутри уютно: потрескивает камин, негромко играет музыка, посетители разговаривают за деревянными столиками.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_2"
+        },
+        "dialog_2_2": {
+            text: "Оглядев помещение, писатель замечает знакомую фигуру у окна. Это тот самый командир.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_3"
+        },
+        "dialog_2_3": {
+            text: "Не ожидал встретить вас здесь.",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_4"
+        },
+        "dialog_2_4": {
+            text: "А я, признаться, надеялся на спокойный вечер. Но, полагаю, случайные встречи неизбежны.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_5"
+        },
+        "dialog_2_5": {
+            text: "Не помешаю, если присоединюсь?",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_6"
+        },
+        "dialog_2_6": {
+            text: "Садитесь. В конце концов, одному ужинать довольно скучно.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_7"
+        },
+        "dialog_2_7": {
+            text: "Писатель садится напротив. Его взгляд падает на небольшую деревянную коробочку, лежащую рядом с командиром.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_8"
+        },
+        "dialog_2_8": {
+            text: "Вы принесли с собой что-то интересное?",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_9"
+        },
+        "dialog_2_9": {
+            text: "Старые вещи. Иногда полезно перебирать их, чтобы ничего не забыть.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_10"
+        },
+        "dialog_2_10": {
+            text: "Командир открывает коробочку. Внутри лежат несколько военных медальонов и пожелтевшая фотография.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_11"
+        },
+        "dialog_2_11": {
+            text: "Это ваши товарищи?",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_12"
+        },
+        "dialog_2_12": {
+            text: "Мой прежний отряд.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_13"
+        },
+        "dialog_2_13": {
+            speaker: "writer",
+            bg: "fon5.png",
+            choices: [
+        { text: "Наверное, у вас было немало общих приключений", next: "choice_G" },
+        { text: "Вы, должно быть, очень дорожите этими вещами", next: "choice_H" }
+    ]
+        },
+        "choice_G": {
+            text: "Ещё каких. Однажды мы заблудились в лесу на целых два дня. Наш разведчик уверял, что прекрасно знает дорогу. В итоге именно он привёл нас к болоту.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_14"
+        },
+        "choice_H": {
+            text: "Они напоминают мне о людях, с которыми я провёл немалую часть жизни. Некоторые вещи со временем становятся дороже золота.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_14"
+        },
+        "dialog_2_14": {
+            text: "Командир берёт фотографию и внимательно её рассматривает.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_15"
+        },
+        "dialog_2_15": {
+            text: "Здесь нас было семеро. На фотографии все выглядят серьёзными, хотя на самом деле никто из них не умел вести себя подобающим образом.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_16"
+        },
+        "dialog_2_16": {
+            text: "Какими они были?",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_17"
+        },
+        "dialog_2_17": {
+            text: "Один постоянно спорил со всеми подряд. Другой обожал сладости и умудрялся находить их даже в самых отдалённых деревнях. А наш лекарь был уверен, что способен вылечить любую болезнь своими настоями.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_18"
+        },
+        "dialog_2_18": {
+            text: "Командир тихо усмехается.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_19"
+        },
+        "dialog_2_19": {
+            text: "Последнее, кстати, было весьма сомнительным утверждением.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_20"
+        },
+        "dialog_2_20": {
+            speaker: "writer",
+            bg: "fon5.png",
+            choices: [
+        { text: "Хотелось бы однажды познакомиться с такими людьми", next: "choice_I" },
+        { text: "А вы сами сильно отличались от них?", next: "choice_J" }
+    ]
+        },
+        "choice_I": {
+            text: "Уверен, они бы вам понравились. Особенно наш разведчик. Он мог заговорить даже с камнем, если тот достаточно долго молчал.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_21"
+        },
+        "choice_J": {
+            text: "Боюсь, что нет. Хотя мне приходилось изображать серьёзного человека. Кто-то ведь должен был следить за порядком.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_21"
+        },
+        "dialog_2_21": {
+            text: "Писатель улыбается. Командир убирает фотографию, но один из медальонов случайно падает на стол.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_22"
+        },
+        "dialog_2_22": {
+            text: "Писатель поднимает его. На обратной стороне выгравировано имя.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_23"
+        },
+        "dialog_2_23": {
+            text: "У каждого из них был такой?",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_24"
+        },
+        "dialog_2_24": {
+            text: "Да. Мы получили их после одного из походов. Тогда наш отряд впервые назвали настоящей командой.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_25"
+        },
+        "dialog_2_25": {
+            text: "Вы помните каждого?",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_26"
+        },
+        "dialog_2_26": {
+            text: "Разумеется. Разве можно забыть людей, с которыми делил хлеб, ночлег и дорогу?",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_27"
+        },
+        "dialog_2_27": {
+            text: "Он забирает медальон и аккуратно кладёт его обратно.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_28"
+        },
+        "dialog_2_28": {
+            speaker: "writer",
+            bg: "fon5.png",
+            choices: [
+        { text: "А вы когда-нибудь хотели снова собрать свой отряд? Наверное, вы бы многое отдали за такую возможность", next: "choice_K" },
+        { text: "Думаю, такие люди навсегда остаются частью нашей жизни", next: "choice_L" }
+    ]
+        },
+        "choice_K": {
+            text: "Возможно. Хотя, зная их характеры, мы бы снова переругались ещё до начала первого похода.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_29"
+        },
+        "choice_L": {
+            text: "Верно, даже покинув нас, они влияют на нашу жизнь и принятые решения.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_29"
+        },
+        "dialog_2_29": {
+            text: "За окном дождь постепенно стихает. Командир закрывает коробочку и убирает её в сумку.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_30"
+        },
+        "dialog_2_30": {
+            text: "Вы говорите о них так, словно они всё ещё рядом. Вы часто бываете в местах, где прошла ваша служба?",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_31"
+        },
+        "dialog_2_31": {
+            text: "Командир на мгновение задумывается.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_32"
+        },
+        "dialog_2_32": {
+            text: "Довольно часто. Есть одно место за городом, где я бываю время от времени.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_33"
+        },
+        "dialog_2_32": {
+            text: "Довольно часто. Есть одно место за городом, где я бываю время от времени.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_33"
+        },
+        "dialog_2_33": {
+            text: "Какое?",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_34"
+        },
+        "dialog_2_34": {
+            text: "Там когда-то находился мой дом. И их дом тоже.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_35"
+        },
+        "dialog_2_35": {
+            text: "Писатель замечает, что голос мужчины стал немного тише.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_36"
+        },
+        "dialog_2_36": {
+            text: "Вы не против, если я составлю вам компанию?",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_37"
+        },
+        "dialog_2_37": {
+            text: "Не против. Завтра утром я собираюсь туда отправиться.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_38"
+        },
+        "dialog_2_38": {
+            text: "Тогда договорились.",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_39"
+        },
+        "dialog_2_39": {
+            text: "Командир поднимается из-за стола, поправляет плащ и направляется к выходу.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_40"
+        },
+        "dialog_2_40": {
+            text: "Как я могу к вам обращаться?",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_41"
+        },
+        "dialog_2_41": {
+            text: "Зовите меня писателем.",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_42"
+        },
+        "dialog_2_42": {
+            text: "Эта ответка заставляет командира улыбнуться.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_43"
+        },
+        "dialog_2_43": {
+            text: "Тогда, до завтра, писатель.",
+            speaker: "commander",
+            bg: "fon5.png",
+            next: "dialog_2_44"
+        },
+        "dialog_2_44": {
+            text: "До встречи, командир.",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_45"
+        },
+        "dialog_2_45": {
+            text: "Дверь таверны закрывается. Писатель ещё некоторое время смотрит на пустой стул напротив.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "dialog_2_46"
+        },
+        "dialog_2_46": {
+            text: "«Интересно, каким был этот город до того, как его покинули такие люди?»",
+            speaker: "writer",
+            bg: "fon5.png",
+            next: "dialog_2_47"
+        },
+        "dialog_2_47": {
+            text: "Писатель поворачивается к окну. За стеклом виднеются огни старого города, постепенно скрывающиеся в ночном тумане.",
+            speaker: "narrator",
+            bg: "fon5.png",
+            next: "chapter2_end"
+        },
+        // КОНЕЦ ГЛАВЫ 2
+        "chapter2_end": {
+            text: "Конец второй главы.",
+            speaker: "narrator",
+            bg: "fon2.png",
+            choices: [
+                { text: "Начать Главу III", next: "chapter3" }
+            ]
+        },
+        
+        // ГЛАВА 3
+        "chapter3": {
+            text: "Раннее утро. Писатель встречается с командиром у городских ворот. Вместе они отправляются за город. Дорога постепенно становится всё более заброшенной. Вокруг виднеются разрушенные здания, заросшие травой каменные стены и остатки старых укреплений.",
+            speaker: "narrator",
+            bg: "fon6.png",
+            next: "dialog_3_1"
+        },
+        "dialog_3_1": {
+            text: "Не думал, что здесь когда-то находился целый район.",
+            speaker: "writer",
+            bg: "fon6.png",
+            next: "dialog_3_2"
+        },
+        "dialog_3_2": {
+            text: "Когда-то здесь кипела жизнь. На площади торговали, дети играли возле фонтана, а по вечерам из домов доносилась музыка.",
+            speaker: "commander",
+            bg: "fon6.png",
+            next: "dialog_3_3"
+        },
+        "dialog_3_3": {
+            text: "Вы здесь родились?",
+            speaker: "writer",
+            bg: "fon6.png",
+            next: "dialog_3_4"
+        },
+        "dialog_3_4": {
+            text: "Нет. Но именно здесь я провёл большую часть своей жизни.",
+            speaker: "commander",
+            bg: "fon6.png",
+            next: "dialog_3_5"
+        },
+        "dialog_3_5": {
+            text: "Они останавливаются возле полуразрушенной стены. Командир касается рукой старого камня.",
+            speaker: "narrator",
+            bg: "fon6.png",
+            next: "dialog_3_6"
+        },
+        "dialog_3_6": {
+            text: "Вон там находилась казарма. А за ней был небольшой сад. Наш лекарь постоянно ухаживал за цветами, хотя остальные считали это пустой тратой времени.",
+            speaker: "commander",
+            bg: "fon6.png",
+            next: "dialog_3_7"
+        },
+        "dialog_3_7": {
+            text: "Вы помните здесь буквально каждый уголок...",
+            speaker: "writer",
+            bg: "fon6.png",
+            next: "dialog_3_8"
+        },
+        "dialog_3_8": {
+            text: "Некоторые места невозможно забыть.",
+            speaker: "commander",
+            bg: "fon6.png",
+            next: "dialog_3_9"
+        },
+        "dialog_3_9": {
+            speaker: "writer",
+            bg: "fon6.png",
+            choices: [
+        { text: "Наверное, вам тяжело возвращаться сюда..", next: "choice_M" },
+        { text: "Вы могли бы рассказать мне больше об этом месте?", next: "choice_N" }
+    ]
+        },
+        "choice_M": {
+            text: "Поначалу было невыносимо. Теперь я просто стараюсь помнить, каким это место было раньше.",
+            speaker: "commander",
+            bg: "fon6.png",
+            next: "dialog_3_10"
+        },
+        "choice_N": {
+            text: "С удовольствием. Здесь было много хороших людей. Жаль, что теперь об этом почти никто не помнит.",
+            speaker: "commander",
+            bg: "fon6.png",
+            next: "dialog_3_10"
+        },
+        "dialog_3_10": {
+            text: "Командир продолжает идти. Вскоре они подходят к старой каменной площади. В её центре стоит полуразрушенная колонна.",
+            speaker: "narrator",
+            bg: "fon6.png",
+            next: "dialog_3_11"
+        },
+        "dialog_3_11": {
+            text: "Командир останавливается возле колонны и достаёт из сумки старый сложенный лист бумаги.",
+            speaker: "narrator",
+            bg: "fon8.png",
+            next: "dialog_3_12"
+        },
+        "dialog_3_12": {
+            text: "Именно здесь мы получили приказ об обороне перевала.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_13"
+        },
+        "dialog_3_13": {
+            text: "Вы говорили, что должны были вернуться со своим отрядом.",
+            speaker: "writer",
+            bg: "fon8.png",
+            next: "dialog_3_14"
+        },
+        "dialog_3_14": {
+            text: "Да. Но тогда я ещё не знал, что это будет наш последний поход.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_15"
+        },
+        "dialog_3_15": {
+            text: "Он разворачивает письмо. Чернила почти выцвели, но несколько строк всё ещё можно разобрать.",
+            speaker: "narrator",
+            bg: "fon8.png",
+            next: "dialog_3_16"
+        },
+        "dialog_3_16": {
+            text: "Враг приближался к городу. Наш отряд должен был держать оборону, пока жители покидали город.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_17"
+        },
+        "dialog_3_17": {
+            text: "А потом?",
+            speaker: "writer",
+            bg: "fon8.png",
+            next: "dialog_3_18"
+        },
+        "dialog_3_18": {
+            text: "Подкрепление так и не пришло. Мы продержались дольше, чем кто-либо мог ожидать..",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_19"
+        },
+        "dialog_3_19": {
+            text: "Мужчина замолкает.",
+            speaker: "narrator",
+            bg: "fon8.png",
+            next: "dialog_3_20"
+        },
+        "dialog_3_20": {
+            text: "Один за другим мои люди получали ранения, я приказывал им отступать, но они не собирались прятаться за спинами. Гордые. Но на самом деле они просто не хотели оставлять остальных.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_21"
+        },
+        "dialog_3_21": {
+            text: "А вы?",
+            speaker: "writer",
+            bg: "fon8.png",
+            next: "dialog_3_22"
+        },
+        "dialog_3_22": {
+            text: "Я остался последним.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_23"
+        },
+        "dialog_3_23": {
+            text: "Писатель смотрит на него, не зная, что сказать.",
+            speaker: "narrator",
+            bg: "fon8.png",
+            next: "dialog_3_24"
+        },
+        "dialog_3_24": {
+            text: "Когда всё закончилось, я очнулся среди обломков. Вокруг никого не было. Только их мертвые тела, оружие, медальоны и тишина..",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_25"
+        },
+        "dialog_3_25": {
+            speaker: "writer",
+            bg: "fon8.png",
+            choices: [
+        { text: "Вы не могли знать, чем всё закончится.", next: "choice_O" },
+        { text: "Они остались не потому, что вы заставили их. Они сами решили сражаться рядом с вами.", next: "choice_P" }
+    ]
+        },
+        "choice_O": {
+            text: "Я командовал ими. Должен был предвидеть опасность. Но, возможно, вы правы... Тогда у нас почти не было выбора.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_26"
+        },
+        "choice_P": {
+            text: "Да... Они всегда были упрямыми. Даже в самые трудные времена никто из них не хотел бросать товарищей.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_26"
+        },
+        "dialog_3_26": {
+            text: "Командир снова складывает письмо, но не убирает его.",
+            speaker: "narrator",
+            bg: "fon8.png",
+            next: "dialog_3_27"
+        },
+        "dialog_3_27": {
+            text: "Есть ещё кое-что, о чём я никогда никому не рассказывал.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_28"
+        },
+        "dialog_3_28": {
+            text: "Командир протягивает писателю письмо.",
+            speaker: "narrator",
+            bg: "fon8.png",
+            next: "dialog_3_29"
+        },
+        "dialog_3_29": {
+            text: "Это приказ, который я получил перед самым сражением. Его передал мне полковник, тот под чьим командованием я начинал.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_30"
+        },
+        "dialog_3_30": {
+            text: "Писатель осторожно разворачивает бумагу. На последней строке написано: «Позаботься о своих людях. И возвращайся живым. Это приказ».",
+            speaker: "narrator",
+            bg: "fon8.png",
+            next: "dialog_3_31"
+        },
+        "dialog_3_31": {
+            text: "Он хотел, чтобы вы выжили.",
+            speaker: "writer",
+            bg: "fon8.png",
+            next: "dialog_3_32"
+        },
+        "dialog_3_32": {
+            text: "Да. Но я вернулся один.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_33"
+        },
+        "dialog_3_33": {
+            text: "Вы выполнили его приказ. Вы позаботились о своих людях настолько, насколько могли.",
+            speaker: "writer",
+            bg: "fon8.png",
+            next: "dialog_3_34"
+        },
+        "dialog_3_34": {
+            text: "Но они погибли, а я остался жить. Скажите, разве это справедливо?",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_35"
+        },
+        "dialog_3_35": {
+            text: "Впервые за всё время голос командира дрожит.",
+            speaker: "narrator",
+            bg: "fon8.png",
+            next: "dialog_3_36"
+        },
+        "dialog_3_36": {
+            text: "Я помню их последние слова. Помню, как они шутили перед боем, как обещали встретиться после возвращения. А я... я даже не смог сдержать своё обещание.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_37"
+        },
+        "dialog_3_37": {
+            speaker: "writer",
+            bg: "fon8.png",
+            choices: [
+        { text: "Они бы не хотели, чтобы вы всю жизнь винили себя", next: "choice_Q" },
+        { text: "Вы можете продолжить жить и при этом никогда их не забывать", next: "choice_R" }
+    ]
+        },
+        "choice_Q": {
+            text: "Возможно... Я столько лет пытался представить, что они сказали бы мне, будь у них такая возможность.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_38"
+        },
+        "choice_R": {
+            text: "Никогда не забывать... Я думал, что должен хранить только свою боль. Но, возможно, мне стоит вспомнить и всё хорошее, что у нас было.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_38"
+        },
+        "dialog_3_38": {
+            text: "Писатель достаёт свою книгу.",
+            speaker: "narrator",
+            bg: "fon8.png",
+            next: "dialog_3_39"
+        },
+        "dialog_3_39": {
+            text: "Вы рассказывали мне о них. О ваших походах, спорах и мечтах. Но я хочу записать не историю их гибели, а историю их жизни.",
+            speaker: "writer",
+            bg: "fon8.png",
+            next: "dialog_3_40"
+        },
+        "dialog_3_40": {
+            text: "Думаете, это кому-нибудь будет интересно?",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_41"
+        },
+        "dialog_3_41": {
+            text: "Конечно. Они ведь были не просто солдатами. Они были людьми. И заслуживают того, чтобы их помнили именно такими.",
+            speaker: "writer",
+            bg: "fon8.png",
+            next: "dialog_3_42"
+        },
+        "dialog_3_42": {
+            text: "Командир долго смотрит на книгу. Затем достаёт из внутреннего кармана старинное перо с тёмным металлическим основанием.",
+            speaker: "narrator",
+            bg: "fon8.png",
+            next: "dialog_3_43"
+        },
+        "dialog_3_43": {
+            text: "Когда-то это перо принадлежало моему командиру, нашему полковнику. Он любил записывать наши истории. Думаю, теперь оно должно достаться вам.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "dialog_3_44"
+        },
+        "dialog_3_44": {
+            text: "Вы уверены?",
+            speaker: "writer",
+            bg: "fon8.png",
+            next: "dialog_3_45"
+        },
+        "dialog_3_45": {
+            text: "Да. Возможно, пришло время кому-то другому продолжить эту историю.",
+            speaker: "commander",
+            bg: "fon8.png",
+            next: "chapter3_end"
+        },
+        // КОНЕЦ ГЛАВЫ 3
+        "chapter3_end": {
+            text: "Конец третьей главы.",
+            speaker: "narrator",
+            bg: "fon3.png",
+            choices: [
+                { text: "Перейти к Эпилогу", next: "epilogue" }
+            ]
+        },
+
+        // ЭПИЛОГ
+        "epilogue": {
+            text: "Несколько дней спустя. Писатель собирается покинуть город. На вокзале его встречает командир. На этот раз мужчина выглядит спокойнее.",
+            speaker: "narrator",
+            bg: "fon11.png",
+            next: "epilogue_1"
+        },
+        "epilogue_1": {
+            text: "Вы собираетесь остаться здесь?",
+            speaker: "writer",
+            bg: "fon11.png",
+            next: "epilogue_2"
+        },
+        "epilogue_2": {
+            text: "Пока не знаю. Но впервые за долгое время мне хочется узнать, что находится за пределами этого города.",
+            speaker: "commander",
+            bg: "fon11.png",
+            next: "epilogue_3"
+        },
+        "epilogue_3": {
+            text: "Значит, вы наконец отправитесь домой?",
+            speaker: "writer",
+            bg: "fon11.png",
+            next: "epilogue_4"
+        },
+        "epilogue_4": {
+            text: "Возможно. Только теперь я понимаю, что дом - это не всегда место, куда можно вернуться.",
+            speaker: "commander",
+            bg: "fon11.png",
+            next: "epilogue_5"
+        },
+        "epilogue_5": {
+            text: "Он протягивает руку писателю.",
+            speaker: "narrator",
+            bg: "fon11.png",
+            next: "epilogue_6"
+        },
+        "epilogue_6": {
+            text: "Благодарю вас за то, что выслушали меня.",
+            speaker: "commander",
+            bg: "fon11.png",
+            next: "epilogue_7"
+        },
+        "epilogue_7": {
+            text: "Надеюсь, однажды вы расскажете мне ещё какую-нибудь историю.",
+            speaker: "writer",
+            bg: "fon11.png",
+            next: "epilogue_8"
+        },
+        "epilogue_8": {
+            text: "Если судьба позволит.",
+            speaker: "commander",
+            bg: "fon11.png",
+            next: "epilogue_9"
+        },
+        "epilogue_9": {
+            text: "Поезд начинает подавать сигнал к отправлению.",
+            speaker: "narrator",
+            bg: "fon11.png",
+            next: "epilogue_10"
+        },
+        "epilogue_10": {
+            text: "И ещё кое-что, писатель.",
+            speaker: "commander",
+            bg: "fon11.png",
+            next: "epilogue_11"
+        },
+        "epilogue_11": {
+            text: "Да?",
+            speaker: "writer",
+            bg: "fon11.png",
+            next: "epilogue_12"
+        },
+        "epilogue_12": {
+            text: "Не позволяйте пустым страницам пугать вас. Иногда самая важная история начинается именно с них.",
+            speaker: "commander",
+            bg: "fon11.png",
+            next: "epilogue_13"
+        },
+        "epilogue_13": {
+            text: "Писатель улыбается и садится в поезд. В руках у него лежит старинное перо.",
+            speaker: "narrator",
+            bg: "fon11.png",
+            next: "epilogue_14"
+        },
+        "epilogue_14": {
+            text: "«Я думал, что встретил человека, который потерял своё прошлое. Но, возможно, он просто слишком долго боялся вспомнить, что в нём было не только горе.»",
+            speaker: "writer",
+            bg: "fon11.png",
+            next: "the_end"
+        },
+        "the_end": {
+            text: "Конец истории.",
+            speaker: "narrator",
+            bg: "fon11.png",
+            choices: [
+                { text: "Вернуться в меню", next: "/stories" }
+            ]
+        }
+    };
+
+    // Загружаем сохраненную сцену, если она есть
+    let currentSceneId = localStorage.getItem('story_progress_commander') || "start";
+    const textElement = document.getElementById("story-text");
+    const choicesContainer = document.getElementById("story-choices");
+    const charWriter = document.getElementById("char-writer");
+    const charCommander = document.getElementById("char-commander");
+    const bgElement = document.getElementById("story-bg");
+
+    function showScene(sceneId) {
+        if (sceneId === "/stories") { window.location.href = "/stories"; return; }
+        const scene = storyData[sceneId];
+        if (!scene) return;
+
+        //сохранение прогресса
+        localStorage.setItem('story_progress_commander', sceneId);
+
+        if (sceneId === "the_end") {
+            localStorage.setItem('story_progress_commander', 'chapter1'); // Сброс на начало
+            localStorage.setItem('commander_completed', 'true'); // Отметка о прохождении
+            // Показываем финальный текст
+            textElement.textContent = scene.text;
+            
+            // Убираем кнопки "Далее"
+            choicesContainer.innerHTML = "";
+            choicesContainer.classList.add("hidden");
+            
+            // Убираем свечение с персонажей (оба в тень)
+            charWriter.classList.remove("active", "inactive");
+            charCommander.classList.remove("active", "inactive");
+            charWriter.classList.add("inactive");
+            charCommander.classList.add("inactive");
+            
+            // Меняем фон
+            if (scene.bg) {
+                bgElement.style.backgroundImage = `url('/static/images/${scene.bg}')`;
+            }
+
+            // Через 2 секунды показываем плашку с достижением
+            setTimeout(() => {
+                document.getElementById("achievement").classList.remove("hidden");
+            }, 2000);
+            
+            return; 
+        }
+
+        // Меняем текст
+        textElement.textContent = scene.text;
+
+        // Меняем фон (плавно)
+        if (scene.bg) {
+            bgElement.style.backgroundImage = `url('/static/images/${scene.bg}')`;
+        }
+
+        //Подсвечиваем говорящего
+        charWriter.classList.remove("active", "inactive");
+        charCommander.classList.remove("active", "inactive");
+
+        if (scene.speaker === "writer") {
+            charWriter.classList.add("active");
+            charCommander.classList.add("inactive");
+        } else if (scene.speaker === "commander") {
+            charCommander.classList.add("active");
+            charWriter.classList.add("inactive");
+        } else {
+            charWriter.classList.add("inactive");
+            charCommander.classList.add("inactive");
+        }
+
+        //  Кнопки
+        choicesContainer.innerHTML = "";
+        choicesContainer.classList.remove("hidden");
+
+        if (scene.choices) {
+            scene.choices.forEach(choice => {
+                const btn = document.createElement("button");
+                btn.className = "story-choice-btn";
+                btn.textContent = choice.text;
+                btn.onclick = () => { currentSceneId = choice.next; showScene(currentSceneId); };
+                choicesContainer.appendChild(btn);
+            });
+        } else if (scene.next) {
+            const btn = document.createElement("button");
+            btn.className = "story-choice-btn";
+            btn.textContent = "Далее →";
+            btn.onclick = () => { currentSceneId = scene.next; showScene(currentSceneId); };
+            choicesContainer.appendChild(btn);
+        }
+    }
+
+    window.addEventListener('load', () => { showScene(currentSceneId); });
+</script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Скрытая история - Право выбирать</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body class="story-body">
+
+<!-- ЭКРАНЫ ФИНАЛОВ -->
+<!-- ЭКРАН ХОРОШЕГО ФИНАЛА (2 позитива) -->
+<div class="final-screen hidden" id="final-good">
+    <div class="achievement-content">
+        <div class="deco-corner top-left">✦</div>
+        <div class="deco-corner top-right">✦</div>
+        <div class="deco-corner bottom-left">✦</div>
+        <div class="deco-corner bottom-right">✦</div>
+
+        <h3 class="achievement-title">Хорошая концовка</h3>
+        
+        <div class="achievement-divider"></div>
+
+        <p class="final-story-text">
+            Писатель решительно берёт перо и придвигает к себе лист. Первая строчка даётся тяжело, но затем слова начинают литься сами собой. Он пишет о командире, который хранил память о своих солдатах. О Эвелине, которая боролась за право выбирать. О Адриане, который понял свою ошибку. И о себе - о писателе, который нашёл вдохновение в чужих историях.
+        </p>
+        <p class="final-story-text">
+            За окном встаёт солнце. Комната наполняется светом. Писатель улыбается - впервые за долгое время.
+        </p>
+        <p class="final-quote">
+            «Иногда история, которую мы не планировали рассказывать, становится самой важной. Писатель понял, что даже в чужой боли можно найти свет. И он начал писать.»
+        </p>
+        
+        <a href="/feathers?new=writer&type=good" class="achievement-btn">Конец истории</a>
+    </div>
+</div>
+
+<!-- ЭКРАН ПЛОХОГО ФИНАЛА (2 негатива) -->
+<div class="final-screen hidden final-bad-custom" id="final-bad">
+    <div class="achievement-content">
+        <div class="deco-corner top-left">✦</div>
+        <div class="deco-corner top-right">✦</div>
+        <div class="deco-corner bottom-left">✦</div>
+        <div class="deco-corner bottom-right">✦</div>
+
+        <h3 class="achievement-title">Трагическая концовка</h3>
+        
+        <div class="achievement-divider"></div>
+
+        <p class="final-story-text">
+            Писатель медленно кладёт перо на стол. Он подходит к окну и смотрит на рассвет. Ветер шевелит занавески. Он стоит так долго, словно прощается с чем-то. Затем он делает шаг вперёд...
+        </p>
+        <p class="final-story-text">
+            Комната остаётся пустой. На столе лежит чистый лист, а на нём - старинное перо. Занавеска всё ещё колышется от ветра. За окном встаёт солнце, но в комнате тихо и пусто.
+        </p>
+        <p class="final-quote">
+            «Иногда молчание - это тоже выбор. Но не все истории заканчиваются так, как нам хотелось бы. Писатель ушёл, оставив после себя только чистые страницы и тишину.»
+        </p>
+        
+        <a href="/feathers?new=writer&type=bad" class="achievement-btn">Конец истории</a>
+    </div>
+</div>
+
+<!-- ЭКРАН ВЫБОРА (1 позитив + 1 негатив) -->
+<div class="final-screen hidden final-choice-custom" id="final-choice">
+    <div class="achievement-content">
+        <div class="deco-corner top-left">✦</div>
+        <div class="deco-corner top-right">✦</div>
+        <div class="deco-corner bottom-left">✦</div>
+        <div class="deco-corner bottom-right">✦</div>
+
+        <h3 class="achievement-title">Твой выбор</h3>
+        
+        <div class="achievement-divider"></div>
+
+        <p class="final-story-text">
+            Рассвет уже близко. Писатель сидит за столом, и перед ним всё ещё лежит чистый лист. Перо в его руке дрожит.
+        </p>
+        
+        <div class="final-choices" style="display: flex; flex-direction: column; gap: 15px; margin-top: 25px; width: 100%;">
+            <button onclick="showFinal('good')" class="achievement-btn" style="font-size: 0.9em; padding: 15px 20px; text-transform: none;">«Я буду писать. Я хочу рассказать их истории. Историю Командира. Историю Эвелины и Адриана. И свою собственную».</button>
+            <button onclick="showFinal('bad')" class="achievement-btn" style="font-size: 0.9em; padding: 15px 20px; text-transform: none;">«Я не могу. Слишком тихо. Слишком пусто. Я просто закрою глаза...»</button>
+        </div>
+    </div>
+</div>
+
+<!-- ФОН -->
+<div class="story-bg" id="story-bg"></div>
+
+<!-- ПЕРСОНАЖИ -->
+<div class="story-characters">
+    <div class="story-char char-left hidden-char" id="char-left">
+        <img src="/static/images/gg_left.png" alt="Левый персонаж" id="img-left">
+    </div>
+    <div class="story-char char-right hidden-char" id="char-right">
+        <img src="" alt="Правый персонаж" id="img-right">
+    </div>
+</div>
+
+<!-- ТЕКСТ -->
+<div class="story-ui">
+    <div class="story-text-box">
+        <p id="story-text">Загрузка...</p>
+    </div>
+    <div class="story-choices hidden" id="story-choices"></div>
+</div>
+
+<!-- КНОПКИ ВЫХОДА -->
+<div class="exit-buttons">
+    <a href="/stories" class="story-close-btn">← В книгу</a>
+    <a href="/main" class="story-close-btn">✕ На рабочий стол</a>
+</div>
+
+<script>
+    const playerName = localStorage.getItem('player_name') || "Писатель";
+    
+    let positivePoints = 0;
+    let negativePoints = 0;
+
+    const storyData = {
+        "start": {
+            text: "Писатель возвращается в гостиницу уже под утро. В комнате царит полумрак, лишь лунный свет пробивается сквозь занавески. Он снимает пальто, кладёт на стол записную книжку и садится в кресло.",
+            speaker: "narrator",
+            bg: "fon3.1.jpg",
+            next: "dialog1"
+        },
+        "dialog1": {
+            text: "В воздухе висит тишина, но она не успокаивает, а словно требует ответа.",
+            speaker: "narrator",
+            bg: "fon3.1.jpg",
+            next: "dialog2"
+        },
+        "dialog2": {
+            text: "«Странно... За несколько месяцев я встретил стольких людей. Командир... Эвелина... Адриан... Все эти встречи кажутся частями одной истории. Моей истории».",
+            speaker: "writer",
+            bg: "fon3.1.jpg",
+            next: "dialog3"
+        },
+        "dialog3": {
+            text: "Он берёт со стола старинное перо - то самое, что подарил ему командир. Оно кажется невесомым, но в то же время тяжёлым, словно хранит в себе все истории, которые ещё не были рассказаны.",
+            speaker: "narrator",
+            bg: "fon3.1.jpg",
+            next: "dialog4"
+        },
+        "dialog4": {
+            text: "«Командир помнит каждого из своих солдат. Даже спустя столько лет он знает их по именам, помнит их характеры, их последние слова. Он хранит их память так, будто они всё ещё рядом.»",
+            speaker: "writer",
+            bg: "fon3.1.jpg",
+            next: "dialog5"
+        },
+        "dialog5": {
+            text: "Он откладывает перо и смотрит в окно. На улице тихо, только ветер гонит по мостовой сухие листья.",
+            speaker: "narrator",
+            bg: "fon3.2.jpg",
+            next: "dialog6"
+        },
+        "dialog6": {
+            text: "«А я? Кто будет вспоминать обо мне так же? Кто будет знать мои привычки, мои страхи, мои мечты? Кто будет грустить о том, что меня больше нет?»",
+            speaker: "writer",
+            bg: "fon3.1.jpg",
+            next: "dialog7"
+        },
+        "dialog7": {
+            text: "Он медленно обводит взглядом комнату - пустые стены, одинокий стол, кресло, в котором он сидит. Ни фотографий, ни писем, ни тёплых воспоминаний о ком-то, кто ждёт его дома.",
+            speaker: "narrator",
+            bg: "fon3.1.jpg",
+            next: "dialog8"
+        },
+        "dialog8": {
+            text: "«У меня никого нет. Ни родных, ни близких. Только короткие встречи с незнакомцами, с которыми я больше никогда не увижусь. Командир ушёл в свой город, Эвелина и Адриан остались в своём прошлом. А я... я снова один.»",
+            speaker: "writer",
+            bg: "fon3.1.jpg",
+            next: "dialog9"
+        },
+        "dialog9": {
+            speaker: "writer",
+            bg: "fon3.1.jpg",
+            choices: [
+                { text: "«Но у меня есть читатели. Даже если я одинок, мои книги останутся, и кто-то будет грустить о том, что меня больше нет».", next: "choice_1", score: "positive" },
+                { text: "«У меня никого нет. Только короткие встречи с незнакомцами, с которыми я больше никогда не увижусь».", next: "choice_2", score: "negative" }
+            ]
+        },
+        "choice_1": {
+            text: "Писатель проводит рукой по корешку своей записной книжки. На его лице появляется едва заметная улыбка.",
+            speaker: "narrator",
+            bg: "fon3.1.jpg",
+            next: "dialog10"
+        },
+        "dialog10": {
+            text: "«Да. Кто-то ведь читал мои книги. Кто-то, возможно, ждал продолжения. Кто-то, может быть, находил в них утешение. Разве это не память? Разве это не связь?»",
+            speaker: "writer",
+            bg: "fon3.1.jpg",
+            next: "dialog11"
+        },
+        "dialog11": {
+            text: "Он поднимает взгляд к луне.",
+            speaker: "narrator",
+            bg: "fon3.2.jpg",
+            next: "dialog12"
+        },
+        "dialog12": {
+            text: "«Пусть я одинок. Но мои слова останутся. И, может быть, однажды кто-то прочтёт их и почувствует, что был на свете человек, который тоже когда-то смотрел на эту луну и думал о вечности.»",
+            speaker: "writer",
+            bg: "fon3.1.jpg",
+            next: "dialog13"
+        },
+        "choice_2": {
+            text: "Писатель тяжело вздыхает и отворачивается от окна.",
+            speaker: "narrator",
+            bg: "fon3.1.jpg",
+            next: "dialog14"
+        },
+        "dialog14": {
+            text: "«Никого. Только тени, которые исчезают с рассветом. Я встретил командира, но он ушёл. Я встретил Эвелину и Адриана, но они остались в своём прошлом. А я... я снова один.»",
+            speaker: "writer",
+            bg: "fon3.1.jpg",
+            next: "dialog15"
+        },
+        "dialog15": {
+            text: "Он смотрит на стол.",
+            speaker: "narrator",
+            bg: "fon3.3.jpg",
+            next: "dialog16"
+        },
+        "dialog16": {
+            text: "«Иногда мне кажется, что все эти встречи - просто насмешка. Они напоминают мне о том, чего у меня никогда не было. И не будет.»",
+            speaker: "writer",
+            bg: "fon3.3.jpg",
+            next: "dialog13"
+        },
+        "dialog13": {
+            text: "Писатель встаёт и подходит к окну. Луна всё ещё светит, но небо на востоке начинает светлеть. Он думает об Эвелине и Адриане - о той вечности, которую Адриан подарил ей, не спросив, хочет ли она этого.",
+            speaker: "narrator",
+            bg: "fon3.2.jpg",
+            next: "dialog17"
+        },
+        "dialog17": {
+            text: "«Эвелина говорила, что он лишил её выбора. Она любила его, но не могла простить, что он решил за неё. Вечность... Разве можно подарить вечность, не спросив, нужна ли она? Разве можно отнять у человека право выбрать - жить или умереть?»",
+            speaker: "writer",
+            bg: "fon3.2.jpg",
+            next: "dialog18"
+        },
+        "dialog18": {
+            text: "Он смотрит на своё отражение в тёмном стекле.",
+            speaker: "narrator",
+            bg: "fon3.2.jpg",
+            next: "dialog19"
+        },
+        "dialog19": {
+            text: "«А я? Что для меня вечность? Мои книги? Они переживут меня. Но разве это то же самое, что жизнь? Разве слова на странице заменят тепло прикосновения, смех, утренний свет, который я вижу сейчас?»",
+            speaker: "writer",
+            bg: "fon3.2.jpg",
+            next: "dialog20"
+        },
+        "dialog20": {
+            text: "Он возвращается к столу и садится. Перед ним лежит чистый лист бумаги. Он долго смотрит на него, словно ждёт, что слова появятся сами.",
+            speaker: "narrator",
+            bg: "fon3.3.jpg",
+            next: "dialog21"
+        },
+        "dialog21": {
+            text: "«Жизнь - это короткое мгновение. И я не знаю, сколько мне осталось. Но эти встречи... Командир, который хранит память о своих солдатах. Эвелина, которая борется за право выбирать. Адриан, который понял свою ошибку. Они все жили. Они все чувствовали. И я... я тоже хочу чувствовать. Хочу видеть мир. Хочу писать о нём.»",
+            speaker: "writer",
+            bg: "fon3.3.jpg",
+            next: "dialog22"
+        },
+        "dialog22": {
+            speaker: "writer",
+            bg: "fon3.3.jpg",
+            choices: [
+                { text: "«Писательство - это вечность, но и жизнь - короткое мгновение, которое нужно прожить полностью. Эти встречи зажигают во мне интерес к миру»", next: "choice_3", score: "positive" },
+                { text: "«Вечность в книгах - не замена жизни. Я чувствую пустоту, вдохновение не приходит. Я просто тень на странице»", next: "choice_4", score: "negative" }
+            ]
+        },
+        "choice_3": {
+            text: "Писатель берёт перо и проводит им по краю листа.",
+            speaker: "narrator",
+            bg: "fon3.3.jpg",
+            next: "dialog23"
+        },
+        "dialog23": {
+            text: "«Да. Я хочу жить. Не только в книгах, но и здесь, сейчас. Я хочу увидеть, что находится за поворотом этой улицы. Хочу услышать новые истории. Хочу встретить новых людей.»",
+            speaker: "writer",
+            bg: "fon3.3.jpg",
+            next: "dialog24"
+        },
+        "dialog24": {
+            text: "Он улыбается.",
+            speaker: "narrator",
+            bg: "fon3.3.jpg",
+            next: "dialog25"
+        },
+        "dialog25": {
+            text: "«Командир сказал: «Не позволяйте пустым страницам пугать вас». Он прав. Пустая страница - это не конец. Это начало.»",
+            speaker: "writer",
+            bg: "fon3.3.jpg",
+            next: "dialog26"
+        },
+        "choice_4": {
+            text: "Писатель откладывает перо. Оно кажется тяжёлым, словно налито свинцом.",
+            speaker: "narrator",
+            bg: "fon3.3.jpg",
+            next: "dialog27"
+        },
+        "dialog27": {
+            text: "«Нет. Слова не заменят жизнь. Я могу написать тысячу книг, но они не согреют меня. Не засмеются со мной. Не посмотрят на меня так, как смотрят на кого-то, кого любят.»",
+            speaker: "writer",
+            bg: "fon3.3.jpg",
+            next: "dialog28"
+        },
+        "dialog28": {
+            text: "Он закрывает глаза.",
+            speaker: "narrator",
+            bg: "fon3.3.jpg",
+            next: "dialog29"
+        },
+        "dialog29": {
+            text: "«Я устал. Устал быть тенью. Устал от пустых страниц. Устал от тишины.»",
+            speaker: "writer",
+            bg: "fon3.3.jpg",
+            next: "dialog26"
+        },
+        "dialog26": {
+            text: "Рассвет уже близко. Небо за окном окрасилось в бледно-розовый. Писатель сидит за столом, и перед ним всё ещё лежит чистый лист. Перо в его руке дрожит.",
+            speaker: "narrator",
+            bg: "fon3.3.jpg",
+            next: "dialog30"
+        },
+        "dialog30": {
+            text: "«Что мне делать? Продолжать? Или... отпустить?»",
+            speaker: "writer",
+            bg: "fon3.2.jpg",
+            next: "dialog31"
+        },
+        "dialog31": {
+            text: "Он смотрит на окно. Оно открыто - он сам открыл его ночью, чтобы впустить свежий воздух. За окном тихо, только ветер шевелит занавески.",
+            speaker: "narrator",
+            bg: "fon3.2.jpg",
+            next: "end"
+        },
+        "end": {
+            text: "«Если я закрою эту страницу... Если я уйду... Кто-нибудь заметит? Кто-нибудь вспомнит?»",
+            speaker: "writer",
+            bg: "fon3.2.jpg"
+        }
+    };
+
+    //ЛОГИКА
+    let currentSceneId = localStorage.getItem('story_progress_story3') || "start";
+    
+    const textElement = document.getElementById("story-text");
+    const choicesContainer = document.getElementById("story-choices");
+    const charLeft = document.getElementById("char-left");
+    const charRight = document.getElementById("char-right");
+    const imgLeft = document.getElementById("img-left");
+    const imgRight = document.getElementById("img-right");
+    const bgElement = document.getElementById("story-bg");
+
+    function showScene(sceneId) {
+        if (sceneId === "/stories") { window.location.href = "/stories"; return; }
+        if (sceneId === "/main") { window.location.href = "/main"; return; }
+        
+        const scene = storyData[sceneId];
+        if (!scene) return;
+
+        localStorage.setItem('story_progress_story3', sceneId);
+
+        // ЕСЛИ ЭТО ФИНАЛ
+        if (sceneId === "end") {
+            textElement.textContent = scene.text;
+            if (scene.speaker === "writer") {
+                charLeft.classList.add("active");
+                charRight.classList.add("inactive");
+            }
+            
+            choicesContainer.innerHTML = ""; 
+            choicesContainer.classList.add("hidden");
+
+            setTimeout(() => {
+                localStorage.setItem('story3_completed', 'true'); 
+                localStorage.setItem('story_progress_story3', 'start');
+
+                document.querySelector(".story-bg").style.display = "none";
+                document.querySelector(".story-characters").style.display = "none";
+                document.querySelector(".story-ui").style.display = "none";
+                document.querySelector(".exit-buttons").style.display = "none";
+
+                if (positivePoints === 2) {
+                    document.getElementById("final-good").classList.remove("hidden");
+                } else if (negativePoints === 2) {
+                    document.getElementById("final-bad").classList.remove("hidden");
+                } else {
+                    document.getElementById("final-choice").classList.remove("hidden");
+                }
+            }, 3500);
+
+            return;
+        }
+
+        textElement.textContent = scene.text;
+
+        if (scene.bg) {
+            bgElement.style.backgroundImage = `url('/static/images/${scene.bg}')`;
+        }
+
+        if (scene.left) {
+            imgLeft.src = `/static/images/${scene.left}`;
+            charLeft.classList.remove("hidden-char");
+        } else {
+            charLeft.classList.add("hidden-char");
+        }
+
+        if (scene.right) {
+            imgRight.src = `/static/images/${scene.right}`;
+            charRight.classList.remove("hidden-char");
+        } else {
+            charRight.classList.add("hidden-char");
+        }
+
+        charLeft.classList.remove("active", "inactive");
+        charRight.classList.remove("active", "inactive");
+
+        if (scene.speaker === "writer") {
+            charLeft.classList.add("active");
+            charRight.classList.add("inactive");
+        } else if (scene.speaker === "right") {
+            charRight.classList.add("active");
+            charLeft.classList.add("inactive");
+        } else {
+            charLeft.classList.add("inactive");
+            charRight.classList.add("inactive");
+        }
+
+        choicesContainer.innerHTML = "";
+        choicesContainer.classList.remove("hidden");
+
+        if (scene.choices) {
+            scene.choices.forEach(choice => {
+                const btn = document.createElement("button");
+                btn.className = "story-choice-btn";
+                btn.textContent = choice.text;
+                btn.onclick = () => { 
+                    if (choice.score === "positive") positivePoints++;
+                    if (choice.score === "negative") negativePoints++;
+                    
+                    currentSceneId = choice.next; 
+                    showScene(currentSceneId); 
+                };
+                choicesContainer.appendChild(btn);
+            });
+        } else if (scene.next) {
+            const btn = document.createElement("button");
+            btn.className = "story-choice-btn";
+            btn.textContent = "Далее →";
+            btn.onclick = () => { currentSceneId = scene.next; showScene(currentSceneId); };
+            choicesContainer.appendChild(btn);
+        }
+    }
+
+    function showFinal(type) {
+        document.getElementById("final-choice").classList.add("hidden");
+        
+        if (type === "good") {
+            document.getElementById("final-good").classList.remove("hidden");
+        } else {
+            document.getElementById("final-bad").classList.remove("hidden");
+        }
+    }
+
+    window.addEventListener('load', () => { showScene(currentSceneId); });
+</script>
+</body>
+</html>

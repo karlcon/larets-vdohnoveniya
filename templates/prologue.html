@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пролог - Ларец вдохновения</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="prologue-body">
+
+<div class="prologue-screen" id="screen">
+
+    <!--СТРАНИЦА 1-->
+    <div class="comic-page active" id="page1">
+        <img src="/static/images/prolog1.png" alt="Пролог 1" class="comic-bg-image">
+        
+        <!-- Шторки -->
+        <div class="shutter shutter-1" id="p1-shutter1"></div>
+        <div class="shutter shutter-2" id="p1-shutter2"></div>
+        <div class="shutter shutter-3" id="p1-shutter3"></div>
+    </div>
+
+    <!-- СТРАНИЦА 2 -->
+    <div class="comic-page" id="page2">
+        <img src="/static/images/prolog2.png" alt="Пролог 2" class="comic-bg-image">
+        
+        <!-- Шторки (5 штук) -->
+        <div class="shutter shutter-2-1" id="p2-shutter1"></div>
+        <div class="shutter shutter-2-2" id="p2-shutter2"></div>
+        <div class="shutter shutter-2-3" id="p2-shutter3"></div>
+        <div class="shutter shutter-2-4" id="p2-shutter4"></div>
+        <div class="shutter shutter-2-5" id="p2-shutter5"></div>
+    </div>
+
+        <!-- СТРАНИЦА 3 -->
+    <div class="comic-page" id="page3">
+        <img src="/static/images/prolog3.png" alt="Пролог 3" class="comic-bg-image">
+        
+        <!-- Шторки (5 штук) -->
+        <div class="shutter shutter-3-1" id="p3-shutter1"></div>
+        <div class="shutter shutter-3-2" id="p3-shutter2"></div>
+        <div class="shutter shutter-3-3" id="p3-shutter3"></div>
+        <div class="shutter shutter-3-4" id="p3-shutter4"></div>
+        <div class="shutter shutter-3-5" id="p3-shutter5"></div>
+    </div>
+
+    <!-- ТЕКСТ -->
+    <div class="prologue-text hidden" id="text-box">
+        <p id="text-content"></p>
+    </div>
+
+    <div class="prologue-hint" id="hint">✦ Кликните, чтобы продолжить ✦</div>
+
+</div>
+
+<script>
+// Сценарий
+const story = [
+    //СТРАНИЦА 1
+    { type: 'image', id: 'p1-shutter1' },
+    { type: 'text', text: 'В последнее время писатель никак не мог найти вдохновение. Пустые страницы рукописи всё чаще заставляли его сомневаться в собственных силах. В надежде отвлечься от неудач он отправился на вечернюю прогулку по старому городу. Среди узких улиц его внимание привлекла небольшая антикварная лавка, ярко освещённая тёплым светом свечей. Заинтересовавшись необычными вещами за витриной, писатель решил заглянуть внутрь.' },
+    
+    { type: 'image', id: 'p1-shutter2' },
+    { type: 'text', text: 'Оказавшись внутри, он на мгновение замер. Лавка казалась лабиринтом из высоких шкафов и полок, доверху набитых старинными книгами, портретами в золоченых рамах и диковинными приборами.' },
+    
+    { type: 'image', id: 'p1-shutter3' },
+    { type: 'text', text: 'Именно там, среди этого вороха древностей, он и заметил небольшой ларец с золотыми узорами. Он стоял на столе рядом с чернильницей и гусиным пером, словно специально дожидаясь его.' },
+    
+    //ПЕРЕХОД НА СТРАНИЦУ 2
+    { type: 'next_page', page: 2 }, 
+
+    //СТРАНИЦА 2
+    { type: 'image', id: 'p2-shutter1' },
+    { type: 'text', text: 'Хозяин магазина, пожилой старик с внимательным взглядом и лёгкой сединой, с доброй улыбкой посмотрел на ларец. «Этот предмет называют Ларцом вдохновения, - тихо произнес он. - По старинной легенде, он открывается лишь перед теми, кто разучился замечать истории вокруг себя».' },
+    
+    { type: 'image', id: 'p2-shutter2' },
+    { type: 'text', text: 'Эти слова задели писателя за живое. Заинтригованный и чувствующий странную связь с этой вещью, он, не торгуясь, отсчитал золотые монеты и приобрел загадочную вещицу.' },
+    
+    { type: 'image', id: 'p2-shutter3' },
+    { type: 'text', text: 'Забрав ларец, он поспешил домой. На улице всё ещё моросил дождь, отражая огни фонарей. Теперь в руках у него была тайна, а в душе - робкая надежда.' },
+    
+    { type: 'image', id: 'p2-shutter4' },
+    { type: 'text', text: 'Вернувшись в кабинет, он снял пальто и замер у окна. Вдалеке, за крышами ночного города, мерцал огнями старинный замок. Уставший после долгой прогулки, писатель смотрел на него в полумраке комнаты, еще не зная, что совсем скоро таинственный ларец нарушит эту тишину.' },
+    
+    { type: 'image', id: 'p2-shutter5' },
+    { type: 'text', text: 'Позже он сел за стол и погрузился в привычную рутину, делая пометки в блокноте. Ларец так и остался стоять рядом, среди книг, но писатель, увлечённый своими мыслями, совершенно забыл о нём.' },
+
+    { type: 'next_page', page: 3 }, 
+
+    //СТРАНИЦА 3
+    { type: 'image', id: 'p3-shutter1' },
+    { type: 'text', text: 'Глубокая ночь опустилась на город. Уставший после долгого дня, писатель крепко спал в своей постели, забыв обо всех тревогах и заботах.' },
+    
+    { type: 'image', id: 'p3-shutter2' },
+    { type: 'text', text: 'Его разбудил странный свет. Писатель открыл глаза и увидел, как оставленный на столе ларец пульсирует мягким золотым сиянием, рассыпая вокруг себя искры.' },
+    
+    { type: 'image', id: 'p3-shutter3' },
+    { type: 'text', text: 'Затаив дыхание, он подошел к столу и осторожно приподнял крышку ларца. Изнутри вырвался ослепительный золотой свет, озаривший его лицо.' },
+
+    { type: 'image', id: 'p3-shutter4' },
+    { type: 'text', text: 'Внутри, на подушечке из тёмного бархата, лежало старинное перо с роскошным тёмно-синим оперением. Оно мягко светилось изнутри и словно манило к себе.' },
+
+    { type: 'image', id: 'p3-shutter5' },
+    { type: 'text', text: 'Стоило писателю прикоснуться к находке, как на столе прямо из воздуха возникла необычная книга в кожаном переплете, украшенная золотым тиснением. Писатель замер, глядя на нее, еще не зная, что скрывается на ее страницах. Так началось его путешествие в мир Ларца вдохновения.' },
+
+    { type: 'end' }
+];
+
+// Загружаем сохраненный прогресс (если он есть в браузере)
+let currentStep = parseInt(localStorage.getItem('prologue_step')) || 0;
+const screen = document.getElementById('screen');
+const textBox = document.getElementById('text-box');
+const textContent = document.getElementById('text-content');
+const hint = document.getElementById('hint');
+
+function nextStep() {
+    if (currentStep >= story.length) return;
+
+    const step = story[currentStep];
+
+    if (step.type === 'image') {
+        document.getElementById(step.id).classList.add('opened');
+        textBox.classList.remove('visible');
+        textBox.classList.add('hidden');
+    } 
+    else if (step.type === 'text') {
+        textContent.textContent = step.text;
+        textBox.classList.remove('hidden');
+        setTimeout(() => textBox.classList.add('visible'), 50);
+    }
+    else if (step.type === 'next_page') {
+        textBox.classList.remove('visible');
+        textBox.classList.add('hidden');
+        document.querySelectorAll('.comic-page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + step.page).classList.add('active');
+    }
+    else if (step.type === 'end') {
+        hint.textContent = 'Начать путешествие...';
+        hint.style.color = '#f5d76e';
+        hint.style.fontSize = '1.4em';
+        hint.style.textShadow = '0 0 15px rgba(245,215,110,0.9)';
+
+        localStorage.setItem('prologue_done', 'true');
+    }
+    currentStep++;
+    localStorage.setItem('prologue_step', currentStep);
+}
+
+screen.addEventListener('click', (e) => {
+    // Переход в конце пролога
+    if (currentStep >= story.length || story[currentStep]?.type === 'end') {
+        window.location.href = '/name';
+        return;
+    }
+    nextStep();
+});
+
+//  ОБРАБОТЧИК ЗАГРУЗКИ
+window.addEventListener('load', () => {
+    // Восстанавливаем открытые шторки и страницы
+    for (let i = 0; i < currentStep; i++) {
+        if (story[i] && story[i].type === 'image') {
+            const shutter = document.getElementById(story[i].id);
+            if (shutter) shutter.classList.add('opened');
+        }
+        if (story[i] && story[i].type === 'next_page' && story[i].page === 2) {
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+        }
+        if (story[i] && story[i].type === 'next_page' && story[i].page === 3) {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page3').classList.add('active');
+        }
+    }
+    
+    // Запускаем следующий шаг (если не конец)
+    if (currentStep < story.length && story[currentStep]?.type !== 'end') {
+        setTimeout(nextStep, 500);
+    } else {
+        // Если пролог уже был пройден до конца, просто показываем подсказку
+        hint.textContent = 'Начать путешествие...';
+    }
+});
+</script>
+
+</body>
+</html>
